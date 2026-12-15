@@ -88,6 +88,15 @@ test('portfolio records, filters and rendering share a valid unique dataset', ()
     assert.equal(namespace.escapeHtml('<script>"&\'').includes('<script>'), false);
 });
 
+test('assistant layout is landing-only and loads before the existing bootstrap', () => {
+    const html = read('index.html');
+    const layout = html.indexOf('assets/js/modules/assistant/assistant-layout.js?v=');
+    const bootstrap = html.indexOf('assets/js/modules/assistant/assistant.js?v=');
+    assert.ok(layout > 0 && bootstrap > layout);
+    assert.equal(read('tools/blackhole-qr/index.html').includes('assistant-layout'), false);
+    assert.equal(typeof load(['assets/js/modules/assistant/assistant-layout.js']).BlackholeSystems.Assistant.mountLayout, 'function');
+});
+
 test('assistant explicit routes, fallback and handoff encode user input safely', () => {
     const BH = load(['assets/js/modules/assistant/assistant-data.js', 'assets/js/modules/assistant/assistant-router.js', 'assets/js/modules/assistant/assistant-session.js',
         'assets/js/modules/assistant/assistant-handoff.js']).BlackholeSystems;

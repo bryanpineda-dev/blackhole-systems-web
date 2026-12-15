@@ -104,12 +104,12 @@
             role: 'Solo Developer',
             association: 'In association with Niuvort Solutions',
             filters: ['featured', 'corporate', 'systems', 'agency'],
-            summary: 'Modern agency landing page with dynamic sliders and cards, plus a matrix plugin that hosts employee marks, vacation control, quotation control, and authenticated internal workflows.',
+            summary: 'Agency website with dynamic sliders and cards, plus a custom WordPress plugin for employee attendance, vacation tracking, quotations, and authenticated internal tools.',
             built: [
                 'Modern informational landing with dynamic sections',
-                'Internal employee marks system',
-                'Vacation control system',
-                'Quotation control system with authenticated access'
+                'Employee attendance tracking',
+                'Vacation tracking',
+                'Quotation management with authenticated access'
             ],
             systems: [
                 'Matrix WordPress plugin',
@@ -216,7 +216,7 @@
             type: 'Informational Website + WhatsApp Order Portal',
             role: 'Solo Developer',
             filters: ['commerce', 'corporate'],
-            summary: 'Informational and sales portal for a polycarbonate leader, with variable products for exact measurements and WhatsApp order summaries instead of payment checkout.',
+            summary: 'Website and sales catalog for a polycarbonate supplier, with products configured to exact measurements and WhatsApp order summaries instead of online payment.',
             built: [
                 'Informational corporate website',
                 'Online inventory sales flow without payment gateway',

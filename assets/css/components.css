@@ -118,7 +118,7 @@ body.is-loading {
     opacity: 1;
     visibility: visible;
     will-change: opacity;
-    transition: opacity 0.72s ease;
+    transition: opacity 0.25s ease;
 }
 
 .page-loader::before {
@@ -286,6 +286,10 @@ body.is-loading {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .page-loader {
+        transition: none;
+    }
+
     .loader-radial-ray::before {
         opacity: 0.42;
         animation: none;

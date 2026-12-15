@@ -37,6 +37,8 @@
 
         let previousFocus = null;
         let focusFrame = 0;
+        let readingPosition = null;
+        let scrollFrame = 0;
         const inertSiblings = new Set();
         const focusableSelector = 'a[href], button, input, select, textarea, [tabindex]';
 
@@ -97,8 +99,18 @@
 
         function openModal(project, trigger) {
             if (!project) return;
+            window.cancelAnimationFrame(scrollFrame);
+            scrollFrame = 0;
             if (!modal.classList.contains('is-open')) {
                 previousFocus = trigger || document.activeElement;
+                readingPosition = {
+                    x: window.scrollX, y: window.scrollY,
+                    width: window.innerWidth, height: window.innerHeight,
+                    font: window.getComputedStyle(document.documentElement).fontSize,
+                    anchorTop: previousFocus?.getBoundingClientRect().top
+                };
+                // Stop an in-flight smooth scroll at the actual activation position.
+                window.scrollTo({ left: readingPosition.x, top: readingPosition.y, behavior: 'instant' });
             }
 
             setHtml(modalFields.icon, renderProjectPreview(project, 'eager'));
@@ -147,11 +159,28 @@
             document.body.classList.remove('project-modal-open');
             inertSiblings.forEach((element) => { element.inert = false; });
             inertSiblings.clear();
-            if (previousFocus?.isConnected) {
-                previousFocus.focus({ preventScroll: true });
+            const returnFocus = previousFocus;
+            const position = readingPosition;
+            if (returnFocus?.isConnected) {
+                returnFocus.focus({ preventScroll: true });
             }
             previousFocus = null;
+            readingPosition = null;
             modal.setAttribute('aria-hidden', 'true');
+            if (position) {
+                const restoreReading = () => {
+                    const reflowed = position.width !== window.innerWidth || position.height !== window.innerHeight ||
+                        position.font !== window.getComputedStyle(document.documentElement).fontSize;
+                    const top = reflowed && returnFocus?.isConnected && Number.isFinite(position.anchorTop)
+                        ? window.scrollY + returnFocus.getBoundingClientRect().top - position.anchorTop : position.y;
+                    window.scrollTo({ left: position.x, top, behavior: 'instant' });
+                };
+                restoreReading();
+                scrollFrame = window.requestAnimationFrame(() => {
+                    scrollFrame = 0;
+                    if (!modal.classList.contains('is-open') && (!returnFocus?.isConnected || document.activeElement === returnFocus)) restoreReading();
+                });
+            }
         }
 
         grid.addEventListener('click', (event) => {
@@ -167,6 +196,10 @@
         });
 
         document.addEventListener('keydown', (event) => {
+            if (event.key !== 'Escape') {
+                window.cancelAnimationFrame(scrollFrame);
+                scrollFrame = 0;
+            }
             if (!modal.classList.contains('is-open')) return;
 
             if (event.key === 'Escape') {
@@ -199,6 +232,12 @@
                 focusModal();
             }
         });
+
+        const cancelScrollRestore = () => {
+            window.cancelAnimationFrame(scrollFrame);
+            scrollFrame = 0;
+        };
+        ['wheel', 'touchstart', 'pointerdown'].forEach(type => window.addEventListener(type, cancelScrollRestore, { passive: true }));
 
         modal.dataset.projectModalReady = 'true';
     };

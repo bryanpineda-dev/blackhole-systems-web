@@ -8,15 +8,9 @@
 @media (max-width: 1024px) {
     .hero-title { font-size: 3.5rem; }
     .about-visuals { height: 400px; }
-    .capabilities-grid { grid-template-columns: repeat(2, 1fr); }
 
     #about .about-planets-right {
-        order: 1;
         padding-top: 0;
-    }
-
-    #about .about-content-left {
-        order: 2;
     }
 
     #mission .about-content {
@@ -369,20 +363,28 @@
 
     .hero-section {
         height: auto;
-        min-height: 100svh;
-        padding: clamp(118px, 16vh, 148px) 0 clamp(64px, 10vh, 96px);
+        min-height: calc(100svh - 110px);
+        padding: 112px 0 280px;
     }
 
-    .hero-fallback-image {
-        object-fit: contain;
+    .hero-fallback-image,
+    .hero-blackhole-stage {
+        top: calc(100% - 140px);
+        left: 50%;
+        width: max(900px, 100%);
+        max-width: none;
+        height: auto;
+        aspect-ratio: 1324 / 611;
+        transform: translate(-50%, -50%);
+        object-fit: cover;
         object-position: center 58%;
     }
 
     .hero-content-wrapper {
         height: auto;
-        min-height: calc(100svh - 210px);
+        min-height: 0;
         padding-top: 0;
-        align-items: center;
+        align-items: flex-start;
     }
 
     .orbit-center-content {
@@ -393,7 +395,7 @@
     }
 
     .hero-copy-cloud {
-        padding: 18px;
+        padding: 0;
         background: radial-gradient(circle, var(--void-alpha-50) 0%, var(--void-alpha-20) 48%, transparent 72%);
     }
 
@@ -418,27 +420,31 @@
     }
 
     .hero-title {
-        font-size: clamp(2.6rem, 13vw, 4.2rem);
-        line-height: 1.04;
-        margin-bottom: var(--space-md);
+        font-size: 48px;
+        line-height: 1.08;
+        letter-spacing: 0;
+        margin-bottom: 18px;
     }
 
     .hero-title-line--wide {
-        display: none;
-    }
-
-    .hero-title-line--narrow {
         display: block;
     }
 
+    .hero-title-line--narrow {
+        display: none;
+    }
+
     .hero-description {
-        max-width: 34ch;
-        font-size: clamp(1rem, 4.5vw, 1.18rem);
-        line-height: 1.65;
+        max-width: 38ch;
+        font-size: 16px;
+        line-height: 1.5;
         margin-bottom: 0;
     }
 
-    .capabilities-grid { grid-template-columns: 1fr; }
+    .hero-actions {
+        margin-top: 22px;
+    }
+
 
     .about-section-container {
         gap: 48px;
@@ -666,7 +672,7 @@
     }
 
     .hero-title {
-        font-size: clamp(2.45rem, 12.4vw, 3.35rem);
+        font-size: 38px;
     }
 
     .hero-signal-pill {
@@ -770,11 +776,105 @@
 }
 
 @media (max-width: 360px) {
+    .hero-title {
+        font-size: 32px;
+    }
+
     .hero-actions .container-btn {
         gap: var(--space-xs);
     }
 
     .hero-actions .container-btn .btn-glass {
         --btn-glass-frame-padding: 0;
+    }
+}
+
+@media (max-width: 768px) and (max-height: 700px) {
+    .hero-section {
+        min-height: calc(100svh - 48px);
+        padding: 86px 0 210px;
+    }
+
+    .hero-signal-pill {
+        margin-bottom: 14px;
+    }
+
+    .hero-title {
+        margin-bottom: 14px;
+    }
+
+    .hero-actions {
+        margin-top: 18px;
+    }
+
+    .hero-fallback-image,
+    .hero-blackhole-stage {
+        top: calc(100% - 90px);
+    }
+}
+
+@media (min-width: 600px) and (max-width: 1024px) and (max-height: 520px) {
+    .hero-section {
+        height: auto;
+        min-height: calc(100svh - 30px);
+        padding: 82px 0 40px;
+    }
+
+    .hero-content-wrapper {
+        height: auto;
+        min-height: 0;
+        padding-top: 0;
+        align-items: flex-start;
+    }
+
+    .orbit-center-content {
+        width: 60%;
+        max-width: 600px;
+        margin: 0 auto 0 24px;
+        padding: 0;
+    }
+
+    .hero-copy-cloud {
+        padding: 0;
+    }
+
+    .hero-signal-pill {
+        margin-bottom: 10px;
+    }
+
+    .hero-title {
+        margin-bottom: 12px;
+        font-size: 30px;
+        line-height: 1.08;
+        letter-spacing: 0;
+    }
+
+    .hero-title-line--wide {
+        display: block;
+    }
+
+    .hero-title-line--narrow {
+        display: none;
+    }
+
+    .hero-description {
+        font-size: 15px;
+        line-height: 1.45;
+    }
+
+    .hero-actions {
+        margin-top: 16px;
+    }
+
+    .hero-fallback-image,
+    .hero-blackhole-stage {
+        top: 56%;
+        left: 87%;
+        width: 1100px;
+        max-width: none;
+        height: auto;
+        aspect-ratio: 1324 / 611;
+        transform: translate(-50%, -50%);
+        object-fit: cover;
     }
 }

@@ -545,6 +545,7 @@
 /* --- PROJECT DETAIL MODAL --- */
 body.project-modal-open {
     overflow: hidden;
+    overflow-anchor: none;
 }
 
 .project-modal {
@@ -859,6 +860,52 @@ body.project-modal-open {
     }
     .command-filters { flex-direction: row; flex-wrap: wrap; }
     .cmd-btn { padding: 8px 12px; }
+
+    html.has-project-layout #deployments .deploy-layout {
+        min-height: 0;
+    }
+
+    html.has-project-layout #deployments .deploy-display {
+        padding-top: var(--space-xl);
+    }
+
+    html.has-project-layout #deployments .deploy-header {
+        margin-bottom: 24px;
+    }
+
+    html.has-project-layout #deployments .command-base {
+        position: relative;
+        z-index: 1;
+        padding: 0;
+        margin-bottom: 24px;
+        border: 0;
+    }
+
+    html.has-project-layout #deployments .command-header,
+    html.has-project-layout #deployments .filter-label {
+        display: none;
+    }
+
+    html.has-project-layout #deployments .filter-count {
+        flex-basis: 100%;
+        width: 100%;
+        margin-bottom: 14px;
+    }
+
+    html.has-project-layout #deployments .cmd-btn {
+        min-height: 56px;
+    }
+
+    html.has-project-layout #deployments .cmd-text {
+        white-space: normal;
+        overflow: visible;
+        overflow-wrap: anywhere;
+        text-overflow: clip;
+    }
+
+    html.has-project-layout #deployments .dossier-grid {
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    }
 }
 
 @media (max-width: 640px) {
@@ -885,8 +932,44 @@ body.project-modal-open {
     }
 }
 
+html[data-text-reflow-enlarged] #deployments .d-actions,
+html[data-text-reflow-enlarged] #deployments .project-modal-actions {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+html[data-text-reflow-enlarged] #deployments .d-actions > .btn-terminal-sm,
+html[data-text-reflow-enlarged] #deployments .project-modal-actions > .btn-terminal-sm {
+    flex: 1 1 auto;
+    width: auto;
+    max-width: 100%;
+    min-width: 0;
+}
+
+html[data-text-reflow-enlarged] #deployments .d-actions > .btn-terminal-sm > span,
+html[data-text-reflow-enlarged] #deployments .project-modal-actions > .btn-terminal-sm > span {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+}
+
 @media (max-width: 480px) {
     .project-modal-meta {
         grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 360px) {
+    #deployments .d-actions {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    #deployments .d-actions > .btn-terminal-sm {
+        flex: 1 1 auto;
+        width: auto;
+        min-width: 0;
+        max-width: 100%;
     }
 }

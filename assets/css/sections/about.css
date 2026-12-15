@@ -130,3 +130,27 @@
 .about-planets-right.is-orbit-paused .moon2 {
     animation-play-state: paused;
 }
+
+@media (prefers-reduced-motion: reduce) {
+    #about .planet,
+    #about .moon,
+    #about .moon2 {
+        animation: none;
+        opacity: 1;
+        translate: 0 0;
+    }
+
+    #about .planet {
+        transform: scale(1) translateZ(0);
+    }
+
+    #about .moon {
+        left: 18em;
+        transform: translateY(-50%) translateZ(0);
+    }
+
+    #about .moon2 {
+        left: -1.2em;
+        transform: translateY(-40%) translateZ(0);
+    }
+}

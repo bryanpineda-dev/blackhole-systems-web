@@ -5,38 +5,25 @@
     'use strict';
 
     BH.initAboutOrbitObserver = function initAboutOrbitObserver() {
-        const orbitStage = document.querySelector('#about .about-planets-right');
-        if (!orbitStage) return;
+        const stage = document.querySelector('#about .about-planets-right');
+        if (!stage || stage.dataset.aboutOrbitReady === 'true') return;
+        const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let inView = !('IntersectionObserver' in window);
+        const sync = () => stage.classList.toggle('is-orbit-paused', media.matches || document.hidden || !inView);
 
-        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-        if (prefersReducedMotion) {
-            orbitStage.classList.add('is-orbit-paused');
-            return;
+        sync();
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver(entries => {
+                if (!entries[0]) return;
+                inView = entries[0].isIntersecting;
+                sync();
+            }, { threshold: 0.01, rootMargin: '140px 0px' });
+            observer.observe(stage);
         }
-
-        if (!('IntersectionObserver' in window)) return;
-
-        let isInView = false;
-
-        const syncOrbitState = () => {
-            orbitStage.classList.toggle('is-orbit-paused', document.hidden || !isInView);
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            const entry = entries[0];
-            if (!entry) return;
-
-            isInView = entry.isIntersecting;
-            syncOrbitState();
-        }, {
-            threshold: 0.01,
-            rootMargin: '140px 0px'
-        });
-
-        orbitStage.classList.add('is-orbit-paused');
-        observer.observe(orbitStage);
-        document.addEventListener('visibilitychange', syncOrbitState);
+        document.addEventListener('visibilitychange', sync);
+        if (typeof media.addEventListener === 'function') media.addEventListener('change', sync);
+        else media.addListener?.(sync);
+        stage.dataset.aboutOrbitReady = 'true';
     };
 
     BH.initTechCoinsObserver = function initTechCoinsObserver() {

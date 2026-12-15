@@ -84,6 +84,11 @@ test('real archive filtering and responsive reflow keep the grid bounded without
     const { page, context, errors } = await openPage(browser);
     try {
         await page.waitForFunction(() => !document.body.classList.contains('is-loading'));
+        await page.evaluate(() => document.fonts.ready);
+        const expected = await page.evaluate(() => Object.fromEntries(['booking', 'lab', 'all'].map(filter => [filter,
+            window.BlackholeSystemsProjects.projects.filter(project => filter === 'all' || project.filters.includes(filter)).map(project => project.id).sort()
+        ])));
+        assert.equal(expected.all.length, 24);
         for (const width of [1440, 390, 768, 320]) {
             await page.setViewportSize({ width, height: 900 });
             for (const filter of ['booking', 'lab', 'all']) {
@@ -97,11 +102,11 @@ test('real archive filtering and responsive reflow keep the grid bounded without
                     const grid = document.getElementById('grid-pulse');
                     return { nodes: grid.children.length, height: grid.getBoundingClientRect().height,
                         paintHeight: parseFloat(getComputedStyle(grid, '::before').height), width: document.documentElement.scrollWidth, viewport: innerWidth,
-                        projects: [...document.querySelectorAll('.dossier-card')].filter(card => !card.hidden).length };
+                        projects: [...document.querySelectorAll('.dossier-card')].filter(card => !card.hidden).map(card => card.dataset.projectId).sort() };
                 });
                 assert.equal(state.nodes, 0); assert.ok(Math.abs(state.paintHeight - state.height) < 1);
                 assert.ok(state.width <= state.viewport);
-                assert.equal(state.projects, { all: 24, booking: 3, lab: 2 }[filter]);
+                assert.deepEqual(state.projects, expected[filter]);
             }
         }
         assert.deepEqual(errors, []);

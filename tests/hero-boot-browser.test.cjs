@@ -17,7 +17,7 @@ before(async () => { browser = await launchBrowser(); });
 after(async () => { await browser?.close(); });
 
 async function withPage(options, run) {
-    const context = await browser.newContext({ viewport: options.viewport || { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+    const context = await browser.newContext({ viewport: options.viewport || { width: 1440, height: 900 }, reducedMotion: options.reducedMotion || 'no-preference' });
     const page = await context.newPage();
     const requests = [], errors = [], warnings = [];
     page.on('pageerror', error => errors.push(error.message));
@@ -136,7 +136,7 @@ test('QR continues to omit the hero entries and Three.js even with a WebGPU API'
     });
 });
 
-test('the conditional entry keeps the existing local import map and no rendering policy', async () => {
+test('the conditional entry keeps the existing local import map without rendering setup', async () => {
     const html = await read('index.html');
     const entry = await read(entryPath);
     const map = JSON.parse(html.match(/<script type="importmap">([\s\S]*?)<\/script>/)[1]);
@@ -145,6 +145,32 @@ test('the conditional entry keeps the existing local import map and no rendering
     }
     const entries = [...html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)].map(match => match[1].split('?')[0]);
     assert.ok(entries.indexOf(entryPath) < entries.indexOf('assets/js/app.js'));
-    assert.equal(/requestIdleCallback|IntersectionObserver|matchMedia|requestAdapter/.test(entry), false);
+    assert.equal(/requestIdleCallback|IntersectionObserver|requestAdapter/.test(entry), false);
     assert.equal(html.includes('type="module" src="assets/js/modules/hero-blackhole.js"'), false);
+});
+
+test('reduced motion skips the engine until requested and live changes import it only once', async () => {
+    await withPage({ supported: true, reducedMotion: 'reduce' }, async ({ page, requests, errors }) => {
+        await page.locator('#page-loader').waitFor({ state: 'detached' });
+        assert.equal(requests.includes(scenePath), false);
+        assert.equal(requests.some(file => file.startsWith('assets/vendor/three/')), false);
+        assert.equal(await page.locator('.hero-fallback-image').evaluate(image => getComputedStyle(image).opacity), '1');
+        await page.addScriptTag({ url: '/assets/js/modules/hero-blackhole-boot.js?v=repeat' });
+        await page.emulateMedia({ reducedMotion: 'no-preference' });
+        await page.waitForFunction(() => window.sceneEvaluations === 1);
+        await page.emulateMedia({ reducedMotion: 'reduce' });
+        await page.emulateMedia({ reducedMotion: 'no-preference' });
+        assert.equal(requests.filter(file => file === scenePath).length, 1);
+        assert.equal(await page.locator('#formSubmitBtn').isEnabled(), true);
+        assert.deepEqual(errors, []);
+    });
+});
+
+test('the GPU frame loop consumes paused state without polling the media query', async () => {
+    const scene = await read(scenePath);
+    const loop = scene.slice(scene.indexOf('    const renderFrame ='), scene.indexOf('    const resize ='));
+    assert.ok(loop.includes('isPaused'));
+    assert.equal(loop.includes('heroMotionQuery'), false);
+    assert.ok(scene.includes("heroMotionQuery.addEventListener('change', syncMotion)"));
+    assert.ok(scene.includes("document.addEventListener('visibilitychange', syncLoop)"));
 });

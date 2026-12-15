@@ -113,6 +113,8 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
             await visible(page, '.reviews-slider');
             assert.equal(await page.locator('.review-card-main[data-reveal-cycle]').count(), 0);
             assert.equal(await page.locator('[data-review-slider]').getAttribute('data-active-review'), '1');
+            // Finish retained-focus correction before testing a different section.
+            await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
             await page.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
             await settled(page, '.footer-bottom');
             assert.equal(await page.locator('.about-planets-right.is-revealed').count(), 1);

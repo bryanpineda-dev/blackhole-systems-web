@@ -83,6 +83,8 @@ const shouldSkipHeroBlackhole = () => {
     return !('gpu' in navigator);
 };
 
+const heroMotionQuery = typeof window.matchMedia === 'function' ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+
 const getStageSize = (stage) => {
     const rect = stage.getBoundingClientRect();
     return {
@@ -409,6 +411,7 @@ const createBlackholeRenderer = async (stage, onReady) => {
     let isVisible = true;
     let isDestroyed = false;
     let didRender = false;
+    let isPaused = Boolean(heroMotionQuery?.matches);
 
     const updateCamera = () => {
         uniforms.cameraPosition.value.copy(camera.position);
@@ -418,16 +421,13 @@ const createBlackholeRenderer = async (stage, onReady) => {
     };
 
     const renderFrame = () => {
-        if (isDestroyed) {
+        frameId = null;
+        if (isDestroyed || isPaused || !isVisible || document.hidden) {
+            lastFrameTime = performance.now();
             return;
         }
 
         frameId = requestAnimationFrame(renderFrame);
-
-        if (!isVisible || document.hidden) {
-            lastFrameTime = performance.now();
-            return;
-        }
 
         const currentTime = performance.now();
         const deltaTime = Math.min((currentTime - lastFrameTime) / 1000, 0.033);
@@ -451,7 +451,19 @@ const createBlackholeRenderer = async (stage, onReady) => {
             if (frameId) {
                 cancelAnimationFrame(frameId);
             }
+            frameId = null;
             stage.dispatchEvent(new CustomEvent('blackhole-render-error', { detail: error }));
+        }
+    };
+
+    const syncLoop = () => {
+        if (isDestroyed || isPaused || !isVisible || document.hidden) {
+            if (frameId !== null) cancelAnimationFrame(frameId);
+            frameId = null;
+            lastFrameTime = performance.now();
+        } else if (frameId === null) {
+            lastFrameTime = performance.now();
+            renderFrame();
         }
     };
 
@@ -480,12 +492,19 @@ const createBlackholeRenderer = async (stage, onReady) => {
 
     const intersectionObserver = new IntersectionObserver((entries) => {
         isVisible = entries.some((entry) => entry.isIntersecting);
+        syncLoop();
     }, { threshold: 0.01 });
     intersectionObserver.observe(stage);
+    document.addEventListener('visibilitychange', syncLoop);
 
     renderFrame();
 
     return {
+        get hasRendered() { return didRender; },
+        setPaused(paused) {
+            isPaused = paused;
+            syncLoop();
+        },
         destroy() {
             isDestroyed = true;
             if (frameId) {
@@ -493,13 +512,17 @@ const createBlackholeRenderer = async (stage, onReady) => {
             }
             resizeObserver.disconnect();
             intersectionObserver.disconnect();
+            document.removeEventListener('visibilitychange', syncLoop);
+            geometry.dispose();
+            material.dispose();
+            postProcessing?.dispose?.();
             renderer.dispose();
             stage.replaceChildren();
         }
     };
 };
 
-const initHeroBlackhole = async () => {
+const initHeroBlackhole = () => {
     const stage = document.querySelector(HERO_SELECTOR);
     const hero = stage?.closest('.hero-section');
 
@@ -507,20 +530,42 @@ const initHeroBlackhole = async () => {
         return;
     }
 
-    try {
-        await createBlackholeRenderer(stage, () => {
-            hero.classList.add('is-webgpu-ready');
-        });
-        stage.addEventListener('blackhole-render-error', (event) => {
-            stage.replaceChildren();
-            hero.classList.remove('is-webgpu-ready');
-            console.warn('[Blackhole Systems] WebGPU hero render fallback active:', event.detail);
-        }, { once: true });
-    } catch (error) {
+    let controller = null;
+    let pending = null;
+    let failed = false;
+    const fail = error => {
+        failed = true;
+        controller?.destroy();
+        controller = null;
         stage.replaceChildren();
         hero.classList.remove('is-webgpu-ready');
         console.warn('[Blackhole Systems] WebGPU hero fallback active:', error);
-    }
+    };
+    const syncMotion = () => {
+        if (heroMotionQuery?.matches) {
+            controller?.setPaused(true);
+            hero.classList.remove('is-webgpu-ready');
+            return;
+        }
+        if (failed) return;
+        if (controller) {
+            controller.setPaused(false);
+            hero.classList.toggle('is-webgpu-ready', controller.hasRendered);
+        } else if (!pending) {
+            pending = createBlackholeRenderer(stage, () => {
+                if (!heroMotionQuery?.matches && !failed) hero.classList.add('is-webgpu-ready');
+            }).then(next => {
+                if (failed) { next.destroy(); return; }
+                controller = next;
+                controller.setPaused(Boolean(heroMotionQuery?.matches));
+                hero.classList.toggle('is-webgpu-ready', !heroMotionQuery?.matches && controller.hasRendered);
+            }).catch(fail).finally(() => { pending = null; });
+        }
+    };
+    stage.addEventListener('blackhole-render-error', event => fail(event.detail), { once: true });
+    if (typeof heroMotionQuery?.addEventListener === 'function') heroMotionQuery.addEventListener('change', syncMotion);
+    else heroMotionQuery?.addListener?.(syncMotion);
+    syncMotion();
 };
 
 if (document.readyState === 'loading') {

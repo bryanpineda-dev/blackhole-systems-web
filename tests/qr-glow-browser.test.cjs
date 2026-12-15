@@ -14,6 +14,9 @@ async function withQr(options, callback) {
     try {
         session.page.setDefaultTimeout(15000);
         await session.page.locator('#page-loader').waitFor({ state: 'detached' });
+        await session.page.evaluate(() => document.fonts.ready);
+        await session.page.bringToFront();
+        await session.page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
         await callback(session.page);
         assert.deepEqual(session.errors, []);
     } finally { await session.context.close(); }
@@ -44,7 +47,8 @@ for (const width of [1440, 390]) {
             await waitState(page, 'running', 0);
             await rememberClocks(page);
             const start = await clocks(page);
-            await page.waitForTimeout(120);
+            await page.waitForFunction(start => document.querySelector('.qr-promise i').getAnimations()
+                .find(animation => animation.animationName === 'qrOwnershipIconGlow').currentTime > start, start[0]);
             assert.ok((await clocks(page))[0] > start[0]);
             await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
             await waitState(page, 'paused');
@@ -54,7 +58,8 @@ for (const width of [1440, 390]) {
             assert.deepEqual(await clocks(page), paused);
             await page.locator(selector).first().evaluate(node => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
             await waitState(page, 'running', 0);
-            await page.waitForTimeout(100);
+            await page.waitForFunction(paused => document.querySelector('.qr-promise i').getAnimations()
+                .find(animation => animation.animationName === 'qrOwnershipIconGlow').currentTime > paused, paused[0]);
             assert.ok((await clocks(page))[0] > paused[0]);
             assert.equal(await page.evaluate((selector) => [...document.querySelectorAll(selector)].every((icon, index) =>
                 icon.getAnimations().includes(window.qrGlowAnimations[index])), selector), true);
@@ -92,11 +97,15 @@ test('QR visible glow timing, keyframes and reduced-motion policy retain the aut
 
 test('QR glow viewport buffer preserves the halo near the screen edge', async () => {
     await withQr({ viewport: { width: 390, height: 600 }, isMobile: true, hasTouch: true }, async page => {
-        const position = distance => page.locator(selector).first().evaluate((icon, distance) =>
-            scrollTo({ top: scrollY + icon.getBoundingClientRect().top - innerHeight - distance, behavior: 'instant' }), distance);
+        const position = async distance => {
+            await page.locator(selector).first().evaluate((icon, distance) =>
+                scrollTo({ top: scrollY + icon.getBoundingClientRect().top - innerHeight - distance, behavior: 'instant' }), distance);
+            await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+        };
         await position(100); await waitState(page, 'running', 0);
         await position(200); await waitState(page, 'paused', 0);
         await page.locator(selector).last().evaluate(icon => icon.scrollIntoView({ block: 'start', behavior: 'instant' }));
+        await page.waitForFunction(() => document.querySelector('.qr-promise i').getBoundingClientRect().bottom < -160);
         assert.ok(await page.locator(selector).first().evaluate(icon => icon.getBoundingClientRect().bottom < -160));
         await waitState(page, 'running', 2);
         await waitState(page, 'paused', 0);

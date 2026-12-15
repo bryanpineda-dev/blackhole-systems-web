@@ -115,13 +115,13 @@
             clearResetTimer();
 
             if (!endpoint) {
-                setStatus('Lead endpoint is not configured yet.', 'error');
-                setSubmitState('<i class="ri-error-warning-line bh-icon"><svg class="bh-icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg?v=1.0.10#ri-error-warning-line"></use></svg></i> CONFIG REQUIRED', 'error');
+                setStatus('This form is currently unavailable. Please contact me on WhatsApp.', 'error');
+                setSubmitState('<i class="ri-error-warning-line bh-icon"><svg class="bh-icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg?v=1.0.10#ri-error-warning-line"></use></svg></i> UNAVAILABLE', 'error');
                 return;
             }
 
             setSubmitState('<i class="ri-loader-4-line ri-spin bh-icon"><svg class="bh-icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg?v=1.0.10#ri-loader-4-line"></use></svg></i> SENDING...', 'loading');
-            setStatus('Transmitting project signal...', 'loading');
+            setStatus('Sending your project details...', 'loading');
             setSubmitLocked(true);
             isSubmitting = true;
             let timeoutId = 0;
@@ -145,16 +145,16 @@
                 const data = body && typeof body === 'object' ? body : {};
 
                 if (didTimeout || !response.ok || data.ok !== true) {
-                    throw new Error(data.message || 'The signal could not be transmitted.');
+                    throw new Error(data.message || 'Your request could not be sent. Your details were kept; please try again or contact me on WhatsApp.');
                 }
 
-                setSubmitState('<i class="ri-check-double-line bh-icon"><svg class="bh-icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg?v=1.0.10#ri-check-double-line"></use></svg></i> TRANSMISSION SENT', 'success');
+                setSubmitState('<i class="ri-check-double-line bh-icon"><svg class="bh-icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg?v=1.0.10#ri-check-double-line"></use></svg></i> REQUEST RECEIVED', 'success');
                 const currentValues = Array.from(new FormData(form).entries());
                 const hasNewEdits = currentValues.length !== submittedValues.length || currentValues.some(([key, value], index) =>
                     key !== submittedValues[index]?.[0] || value !== submittedValues[index]?.[1]);
                 setStatus(hasNewEdits
                     ? 'Your submitted details were received. Newer edits were kept here and were not included in that request.'
-                    : data.message || 'Project signal received. I will review it soon.', 'success');
+                    : data.message || 'Your request was received. I will review your project details and get in touch.', 'success');
                 if (!hasNewEdits) form.reset();
 
                 resetTimer = window.setTimeout(() => {

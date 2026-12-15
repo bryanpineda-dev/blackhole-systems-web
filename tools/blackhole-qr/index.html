@@ -31,9 +31,9 @@
     <link href="../../assets/css/fonts.css?v=1.0.16" rel="stylesheet">
     <link href="../../assets/css/icons.css?v=1.0.10" rel="stylesheet">
 
-    <link rel="stylesheet" href="../../assets/css/shared.css?v=1.0.21">
+    <link rel="stylesheet" href="../../assets/css/shared.css?v=1.0.23">
     <link rel="stylesheet" href="../../assets/css/responsive-shared.css?v=1.0.13">
-    <link rel="stylesheet" href="../../assets/css/tools/qr-studio.css?v=1.0.21">
+    <link rel="stylesheet" href="../../assets/css/tools/qr-studio.css?v=1.0.23">
 </head>
 <body class="tool-page qr-tool-page is-loading" data-page-boot="loader cursor reveal stars" data-page-assets="../../assets">
     <div class="page-loader" id="page-loader" role="status" aria-live="polite" aria-label="Initializing Blackhole Systems"></div>
@@ -62,24 +62,20 @@
             <div class="star-field qr-hero-stars" data-star-field data-star-count="72" data-star-viewport="true" aria-hidden="true"></div>
 
             <div class="qr-hero-content">
-                <div class="bh-signal-pill bh-signal-pill--packet qr-hero-signal-pill">
-                    <span class="bh-signal-pill__packet-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-                    <span class="bh-signal-pill__text">Blackhole Systems</span>
-                </div>
                 <h1 id="qr-title" class="section-heading qr-hero-title">Blackhole QR Studio</h1>
                 <p>
-                    Generate <strong>static QR codes</strong> for URLs, text, WhatsApp, and WiFi.
-                    No account, no watermark, no artificial expiration, and <strong>no server-side data capture</strong>.
+                    Static QR codes for URLs, text, WhatsApp, and WiFi.
+                    Generated locally, without an account.
                 </p>
 
                 <ul class="qr-hero-proof" aria-label="QR Studio guarantees">
                     <li>
                         <i class="ri-shield-check-line bh-icon" aria-hidden="true"><svg class="bh-icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/icons.svg?v=1.0.10#ri-shield-check-line"></use></svg></i>
-                        Browser generated
+                        Local
                     </li>
                     <li>
                         <i class="ri-time-line bh-icon" aria-hidden="true"><svg class="bh-icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/icons.svg?v=1.0.10#ri-time-line"></use></svg></i>
-                        Static by default
+                        Static
                     </li>
                     <li>
                         <i class="ri-drop-line bh-icon" aria-hidden="true"><svg class="bh-icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/icons.svg?v=1.0.10#ri-drop-line"></use></svg></i>
@@ -90,17 +86,14 @@
         </section>
 
         <section class="qr-system" aria-labelledby="qr-system-title">
-            <div class="qr-system-heading bh-section-header bh-section-header--center">
-                <span class="section-tag reveal-active"><span class="bh-terminal-prefix" aria-hidden="true">::</span> STATIC_QR_BUILDER</span>
-                <h2 id="qr-system-title" class="section-heading">Build, preview, and export in one flow.</h2>
-            </div>
+            <h2 id="qr-system-title" class="sr-only">QR generator</h2>
 
-            <div class="qr-workspace" aria-label="QR generator workspace">
-                <form class="qr-panel qr-builder" data-qr-form>
+            <form class="qr-workspace" data-qr-form aria-label="QR generator workspace">
+                <div class="qr-panel qr-builder">
                     <div class="qr-panel-heading">
                         <div>
                             <span class="qr-panel-label">Input</span>
-                            <h3>Build signal</h3>
+                            <h3>QR content</h3>
                         </div>
                         <span class="qr-panel-status">Static</span>
                     </div>
@@ -182,67 +175,13 @@
                         </div>
                     </div>
 
-                    <div class="qr-builder-block qr-builder-block--visual">
-                        <span class="qr-builder-block-label">Visual system</span>
-                        <div class="qr-options-grid">
-                            <label class="qr-field qr-color-field">
-                                <span>QR color</span>
-                                <input type="color" data-qr-color value="#0062ff" aria-label="QR color">
-                            </label>
-                            <label class="qr-field qr-color-field">
-                                <span>Background</span>
-                                <input type="color" data-qr-background value="#ffffff" aria-label="QR background color">
-                            </label>
-                            <label class="qr-field">
-                                <span>Size <strong data-qr-size-value>320px</strong></span>
-                                <input type="range" data-qr-size min="180" max="520" step="20" value="320">
-                            </label>
-                            <label class="qr-field">
-                                <span>Margin <strong data-qr-margin-value>12</strong></span>
-                                <input type="range" data-qr-margin min="0" max="28" step="2" value="12">
-                            </label>
-                        </div>
-
-                        <div class="qr-preset-strip" aria-label="QR visual presets">
-                            <button class="is-active" type="button" data-qr-preset="blackhole" aria-pressed="true">
-                                <span style="--preset-color: #0062ff;"></span>
-                                Blackhole Blue
-                            </button>
-                            <button type="button" data-qr-preset="classic" aria-pressed="false">
-                                <span style="--preset-color: #05070c;"></span>
-                                Classic Black
-                            </button>
-                            <button type="button" data-qr-preset="print" aria-pressed="false">
-                                <span style="--preset-color: #111827;"></span>
-                                Print Safe
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="qr-builder-block qr-builder-block--safety">
-                        <span class="qr-builder-block-label">Logo & scan safety</span>
-                        <div class="qr-logo-upload">
-                            <label class="qr-file-control">
-                                <input type="file" data-qr-logo accept="image/png,image/jpeg,image/svg+xml,image/webp">
-                                <span>
-                                    <i class="ri-image-add-line bh-icon" aria-hidden="true"><svg class="bh-icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/icons.svg?v=1.0.10#ri-image-add-line"></use></svg></i>
-                                    Add center logo
-                                </span>
-                            </label>
-                            <button class="qr-inline-button" type="button" data-qr-remove-logo disabled>
-                                <i class="ri-close-line bh-icon" aria-hidden="true"><svg class="bh-icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/icons.svg?v=1.0.10#ri-close-line"></use></svg></i>
-                                Remove
-                            </button>
-                            <small data-qr-logo-name>No logo selected</small>
-                        </div>
-                    </div>
-                </form>
+                </div>
 
                 <aside class="qr-panel qr-preview-panel">
                     <div class="qr-panel-heading">
                         <div>
-                            <span class="qr-panel-label">Preview</span>
-                            <h3>Deploy QR</h3>
+                            <span class="qr-panel-label">Output</span>
+                            <h3>QR preview</h3>
                         </div>
                         <span class="qr-panel-status">Local</span>
                     </div>
@@ -285,7 +224,56 @@
                         </div>
                     </div>
                 </aside>
-            </div>
+
+                <details class="qr-panel qr-advanced">
+                    <summary>Appearance &amp; logo</summary>
+                    <div class="qr-advanced-content">
+                        <div class="qr-builder-block qr-builder-block--visual">
+                            <span class="qr-builder-block-label">Visual system</span>
+                            <div class="qr-options-grid">
+                                <label class="qr-field qr-color-field">
+                                    <span>QR color</span>
+                                    <input type="color" data-qr-color value="#0062ff" aria-label="QR color">
+                                </label>
+                                <label class="qr-field qr-color-field">
+                                    <span>Background</span>
+                                    <input type="color" data-qr-background value="#ffffff" aria-label="QR background color">
+                                </label>
+                                <label class="qr-field">
+                                    <span>Size <strong data-qr-size-value>320px</strong></span>
+                                    <input type="range" data-qr-size min="180" max="520" step="20" value="320">
+                                </label>
+                                <label class="qr-field">
+                                    <span>Margin <strong data-qr-margin-value>12</strong></span>
+                                    <input type="range" data-qr-margin min="0" max="28" step="2" value="12">
+                                </label>
+                            </div>
+                            <div class="qr-preset-strip" aria-label="QR visual presets">
+                                <button class="is-active" type="button" data-qr-preset="blackhole" aria-pressed="true"><span style="--preset-color: #0062ff;"></span>Blackhole Blue</button>
+                                <button type="button" data-qr-preset="classic" aria-pressed="false"><span style="--preset-color: #05070c;"></span>Classic Black</button>
+                                <button type="button" data-qr-preset="print" aria-pressed="false"><span style="--preset-color: #111827;"></span>Print Safe</button>
+                            </div>
+                        </div>
+                        <div class="qr-builder-block qr-builder-block--safety">
+                            <span class="qr-builder-block-label">Logo &amp; scan safety</span>
+                            <div class="qr-logo-upload">
+                                <label class="qr-file-control">
+                                    <input type="file" data-qr-logo accept="image/png,image/jpeg,image/svg+xml,image/webp">
+                                    <span>
+                                        <i class="ri-image-add-line bh-icon" aria-hidden="true"><svg class="bh-icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/icons.svg?v=1.0.10#ri-image-add-line"></use></svg></i>
+                                        Add center logo
+                                    </span>
+                                </label>
+                                <button class="qr-inline-button" type="button" data-qr-remove-logo disabled>
+                                    <i class="ri-close-line bh-icon" aria-hidden="true"><svg class="bh-icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/icons.svg?v=1.0.10#ri-close-line"></use></svg></i>
+                                    Remove
+                                </button>
+                                <small data-qr-logo-name>No logo selected</small>
+                            </div>
+                        </div>
+                    </div>
+                </details>
+            </form>
         </section>
 
         <section class="qr-promise" aria-labelledby="qr-promise-title">
@@ -322,8 +310,8 @@
                 <span class="section-tag"><span class="bh-terminal-prefix" aria-hidden="true">::</span> QR_REFERENCE</span>
                 <h2 id="qr-faq-title" class="section-heading">Static QR questions</h2>
                 <p>
-                    Before you <strong>print, publish, or share</strong> a QR, confirm what the code
-                    owns and what still depends on an external system.
+                    Before you <strong>print, publish, or share</strong> a QR, check the content and test a scan.
+                    If it links to a website, that page still needs to stay online.
                 </p>
                 <p>
                     <strong>Static QR codes</strong> store the final payload directly. <strong>Dynamic QR systems</strong>
@@ -381,12 +369,12 @@
     </footer>
 
     <script src="../../assets/vendor/qr-code-styling.min.js"></script>
-    <script src="../../assets/js/modules/loader.js" defer></script>
+    <script src="../../assets/js/modules/loader.js?v=1.0.23" defer></script>
     <script src="../../assets/js/modules/cursor.js" defer></script>
     <script src="../../assets/js/modules/effects/visibility-gate.js?v=1.0.14" defer></script>
     <script src="../../assets/js/modules/effects/star-field.js?v=1.0.14" defer></script>
     <script src="../../assets/js/modules/reveal.js" defer></script>
-    <script src="../../assets/js/modules/reveal-qr.js" defer></script>
+    <script src="../../assets/js/modules/reveal-qr.js?v=1.0.23" defer></script>
     <script src="../../assets/js/modules/page-boot.js" defer></script>
     <script src="../../assets/js/tools/qr-studio.js?v=1.0.17" defer></script>
     <script type="application/ld+json">

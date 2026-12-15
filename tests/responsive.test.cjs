@@ -18,6 +18,39 @@ const settleViewport = page => page.evaluate(() => new Promise(resolve => {
     requestAnimationFrame(() => requestAnimationFrame(resolve));
 }));
 
+test('responsive hero keeps the original copy and complete actions above the fold', async () => {
+    await withPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }, async (page, errors) => {
+        for (const [width, height, fontSize] of [[320, 568, '32px'], [390, 844, '38px'], [768, 1024, '48px'], [844, 390, '30px']]) {
+            await page.setViewportSize({ width, height });
+            await settleViewport(page);
+            const hero = await page.locator('#hero').evaluate(element => {
+                const title = element.querySelector('h1');
+                const actions = [...element.querySelectorAll('.hero-actions a')];
+                return {
+                    label: title.getAttribute('aria-label'), fontSize: getComputedStyle(title).fontSize,
+                    scrollWidth: document.documentElement.scrollWidth,
+                    links: actions.map(link => ({ text: link.textContent.trim(), href: link.getAttribute('href'), rect: link.getBoundingClientRect().toJSON() })),
+                    description: element.querySelector('.hero-description').getBoundingClientRect().toJSON(),
+                    fallbackLoaded: element.querySelector('.hero-fallback-image').complete && element.querySelector('.hero-fallback-image').naturalWidth > 0
+                };
+            });
+            assert.equal(hero.label, 'Custom Software Beyond the Website');
+            assert.equal(hero.fontSize, fontSize);
+            assert.equal(hero.fallbackLoaded, true);
+            assert.ok(hero.scrollWidth <= width);
+            assert.deepEqual(hero.links.map(({ text, href }) => ({ text, href })), [
+                { text: 'Start Project', href: '#contact' }, { text: 'View Services', href: '#capabilities' }
+            ]);
+            assert.ok(hero.description.bottom < hero.links[0].rect.top);
+            for (const link of hero.links) {
+                assert.ok(link.rect.left >= 0 && link.rect.right <= width);
+                assert.ok(link.rect.bottom <= height);
+            }
+        }
+        assert.deepEqual(errors, []);
+    });
+});
+
 test('hero and Workflow actions fit narrow touch viewports without enlarging the document', async () => {
     await withPage({ viewport: { width: 320, height: 568 }, isMobile: true, hasTouch: true }, async (page, errors) => {
         for (const width of [320, 336, 360, 390, 480]) {

@@ -16,6 +16,14 @@ Project modals are compact README-style sheets, capped at 760px wide and 680px h
 
 The header hides only its logo while deployments overlap the header band, regardless of how tall the archive grows or which filter is selected. The observer updates after viewport resizing. Main navigation, the mobile menu control, and the independent footer visibility state retain their existing behavior. On small screens, the existing scroll-based logo hiding remains in effect outside deployments as well.
 
+Landing-only `projects-layout.js` registers `BH.initProjectLayout`, which runs after card rendering and before scroll-reveal collection. Up to 1024px it moves the original command base between the existing project introduction and grid, without cloning controls or replacing filter/modal handlers. The compact status reports visible/total, exposes the selected category through `aria-pressed`, and permits filter labels to wrap at underscores. Desktop restores the original command base, total-only count and labels. Selection and focused-node identity survive resizing; repeated mounting is guarded by `data-project-layout-ready`. Missing targets, media-query support or mutation observation leave the original readable archive intact.
+
+Compact project styles are opt-in under `html.has-project-layout #deployments`; Services owns its independent `#capabilities` rules in `sections/services.css`. Both grids use a 20rem column minimum within available width, so normal tablet layouts can use two columns while enlarged text can return to one. Services keeps 24px card padding, 32px header/grid spacing, 24px card gaps and 41px from the final bullet to the original action, including the divider. Project introduction/controls and controls/grid gaps are 24px. These are section-owned values, not global spacing or button changes. All 24 records remain initially visible, including Python and non-WordPress projects; Featured is not the default.
+
+Landing-only `text-reflow.js` registers `BH.initTextReflow` after project layout and before reveals. A hidden, fixed 1rem probe observes changes to the authored 16px root-font baseline, including an already enlarged first load. Above that baseline, `data-text-reflow-enlarged` enables section-owned header/button wrapping in Services and action-group wrapping in project cards and modals. Underscore-separated action labels gain optional `wbr` breaks without changing their text, accessible names or destinations. Current modal labels are observed, so changing projects does not restore a previous project's label. Returning to 100% restores original label markup and disables these styles. ResizeObserver is preferred; root style/class observation and window resize form the fallback. Missing required APIs/targets leave the original content intact, and duplicate mounting is guarded. Normal button styles, hero, filtering and modal navigation are not changed.
+
+An independent CSS-only rule up to 360px lets `#deployments .d-actions` and its direct terminal buttons wrap according to their intrinsic width, including at normal text size and without the optional text adapter. At 320px paired actions become two full-width 40px rows with the existing 8px gap and 15px footer top padding. Their font, icons, decoration and destinations stay unchanged; one-action footers keep one row. This rule belongs to project cards only, not modal actions, Services, hero buttons or shared tokens. Wider layouts retain their previous composition.
+
 The mobile menu moves focus to its links, contains Tab/Shift+Tab across the menu and its close control, and isolates background/header siblings with `inert`. Closing through Escape, the backdrop, a navigation link, or the toggle releases only the inert states it owns. It restores focus to the toggle, or to desktop navigation when resized above the mobile breakpoint.
 
 ## Free Tools
@@ -27,6 +35,8 @@ The mobile menu moves focus to its links, contains Tab/Shift+Tab across the menu
 Blackhole QR Studio is a free static QR generator built directly into the site. It runs in the browser and does not store user data.
 
 The tool uses the shared page boot layer for the Blackhole loader, custom cursor, star field, and scroll reveal behavior while keeping QR-specific logic isolated in `assets/js/tools/qr-studio.js`.
+
+One semantic form owns all existing controls. Its document/keyboard order is content, preview/export, then native Appearance & logo details. Desktop places the preview beside the builder and the advanced disclosure below the builder; compact layouts follow document order. Collapsing appearance settings does not reset their values or move fields to a different form. The shorter introduction, font-aware control columns and unframed output metadata belong only to QR Studio; QR payload logic and the shared button family remain unchanged.
 
 The three ownership icon glows use that script's focused initializer and the already loaded `Effects.createVisibilityGate`. Each icon pauses outside the gate's existing 160px vertical viewport buffer or while the document is hidden, preserving its current animation clock for resumption. Their color/filter keyframes, 2.8-second cycle, easing and stagger remain unchanged; the buffer keeps the halo active before it becomes visible. The gate does not opt this family into a new reduced-motion policy. Without IntersectionObserver, visible documents keep the original running animation; if the gate script is unavailable, the authored CSS remains running. Lifecycle setup precedes the QR engine guard, so an unavailable generator does not leave the decorative glows running offscreen. No new frame loop, scroll listener, generated visual node or landing dependency is introduced.
 
@@ -150,7 +160,7 @@ To maintain the catalog, add the official SVG under `assets/icons/sources/`, rec
 
 `scripts/build-media.cjs` uses pinned, development-only Sharp to derive local files under `assets/images/generated/` and the small `projects-media.js` data registry. Run `npm run build:media` after replacing preview masters or changing the recipe, then `npm run check:media` before release. This is image preparation, not a site bundler or deployment packager; no encoder is shipped to the browser.
 
-The current recipe generates 22 images and keeps every master. The hero PNG drops from 194,812 to 185,373 bytes with identical decoded RGBA pixels. Its preload and visible fallback use the same derivative; social metadata retains the original public URL with corrected intrinsic dimensions. CSS sizing, fit, camera and shader settings are unchanged.
+The current recipe generates 22 images and keeps every master. The hero PNG drops from 194,812 to 185,373 bytes with identical decoded RGBA pixels. Its preload and visible fallback use the same derivative; social metadata retains the original public URL with corrected intrinsic dimensions. The media-generation recipe itself does not change CSS sizing, fit, camera or shader settings.
 
 Full-logo PNG candidates are 625 x 116 and 1250 x 232, with the 2500 x 464 master retained. Their exact aspect ratio preserves auto-width geometry. Logo images and preloads share a conservative 280px source slot covering existing header, menu, QR and footer sizes. Favicon and touch icons use 32px and 180px PNGs; the manifest adds a 192px PNG and keeps the original 900px entry. A larger-byte 512px candidate was rejected.
 
@@ -182,19 +192,54 @@ Primary bootstrap files:
 - `assets/js/modules/page-boot.js` boots standalone tools or future pages through `data-page-boot` tokens with the same failure isolation and successful-initialization guards.
 - `assets/js/modules/loader.js` owns normal loader timing and the idempotent `BH.completePageLoader` completion contract. Both bootstraps also have a minimal recovery path if the loader script itself is unavailable.
 
+The loader waits for load or its existing 2200ms safety limit, with a 300ms minimum since initialization and a 250ms fade in normal motion. Initial reduced motion removes it at readiness without the fade; switching to reduced motion releases it immediately. Completion clears owned timers and listeners and emits at most one event for the active overlay. It still does not wait for a GPU frame.
+
 ### Conditional 3D Entry
 
-The landing loads the small deferred `hero-blackhole-boot.js` entry before `app.js`. It checks for `[data-hero-blackhole]` inside `.hero-section` and for the same `navigator.gpu` API presence used by the original renderer. Only that path dynamically imports `hero-blackhole.js`, using the existing import map and local vendor files. Browsers without the API keep the existing image/star fallback without requesting the scene or Three.js. This is not a new reduced-motion, save-data or viewport policy; supported browsers still start the same scene immediately during page boot.
+The landing loads the small deferred `hero-blackhole-boot.js` entry before `app.js`. It checks for `[data-hero-blackhole]` inside `.hero-section`, WebGPU API presence and the motion preference. Only the normal-motion supported path dynamically imports `hero-blackhole.js`, using the existing import map and local vendor files. Unsupported browsers and initially reduced-motion visits keep the existing image without requesting the scene or Three.js. A live return to normal motion can import it once; duplicate entry evaluation cannot add another import/subscription. There is no new save-data or viewport-based import policy.
 
 `BH.heroBlackholeReady` represents module evaluation, not GPU readiness. Since dynamic imports do not delay `DOMContentLoaded`, `app.js` waits for that promise to settle before running its unchanged initializer list. This preserves the former static module's dependency barrier and does not extend the loader until the first rendered frame. An import failure is reported and releases independent initializers; a missing boot script also leaves normal app startup available. The existing renderer still handles adapter/initialization/render failures and switches readiness classes only after its first successful render.
 
-The conditional 3D entry does not modify the renderer source or vendor assets. Loader durations and completion events, responsive camera profiles, shaders, animation speed, DPR cap, bloom and the hero's scene-specific CSS values remain unchanged; shared star defaults now live in the common effect sheet described above. Module/network timing still depends on the browser and cache; the conditional entry does not promise identical wall-clock milliseconds or skip engines where the API exists but an adapter later fails. QR Studio already loaded neither entry nor engine and remains independent.
+The renderer's scheduling honors live reduced motion, viewport intersection and document visibility. Media events update paused state; the frame loop does not poll the media query. Pausing cancels its owned animation frame, shows the same fallback image under reduced motion and resets the clock so resume cannot accumulate a large time jump. Normal motion resumes the existing controller rather than creating another canvas. Initialization/render failure retains the static fallback. Responsive camera profiles, shader, animation speed, DPR cap, bloom and vendor assets remain unchanged. Module/network timing depends on browser/cache; the entry does not promise identical wall-clock time or skip an API-present adapter failure. QR loads neither entry nor engine.
+
+### Responsive Hero Composition
+
+The approved 1.0.23 composition is owned by landing-only `responsive.css`. At widths up to 768px, it removes nested copy padding, uses fixed type sizes, preserves the original action controls, and frames the existing scene below the copy. A separate 600-1024px-wide, short-landscape rule places the copy to the left of the scene. The fallback image and WebGPU stage share the frame and aspect ratio.
+
+The responsive composition preserves the desktop hero, original title/description, CTA markup, shared button tokens, camera profiles and shaders. Its CSS adjustments are separate from the renderer scheduling policy above; no new scene asset or shared typography variant is introduced.
+
+### About Layout And Orbit
+
+About uses its original document order at every breakpoint. Up to 1024px, the single-column layout presents the existing copy, capabilities and tags before the planetary illustration; normal desktop retains text on the left and the scene on the right. `responsive.css` no longer reverses those two children. Shared layout, typography, section padding and button rules are unchanged.
+
+`BH.initAboutOrbitObserver` in `landing-motion.js` mounts once per stage through `data-about-orbit-ready`. It synchronizes the existing pause marker with viewport intersection, document visibility and the live reduced-motion preference, with modern/legacy media listeners and a missing-IntersectionObserver fallback. The original threshold and root margin remain 0.01 and 140px. No other observer in the module is modified.
+
+`sections/about.css` owns a local reduced-motion variant: the existing planet and moons remain fully visible in a stationary, contained pose. Their normal textures, sizes, shadows and animations are preserved when that preference is off. Its observer remains independent of the hero policy above and is not added to QR Studio.
+
+### Contact Sequence
+
+The landing-only `contact-layout.js` registers `BH.initContactLayout`. The bootstrap runs it before `initScrollReveal`, so its unframed process stage can use the existing fade-up reveal registration. A stage mounts once through `data-contact-layout-ready`; if the module, required targets or media-query API are unavailable, the original markup/layout remains readable and form initialization continues independently.
+
+Up to 1024px, the original four-step panel moves after the original form. The form and its controls are never moved, cloned or rebound. Returning to desktop restores the process panel to its original parent/sibling position and hides the empty stage. This keeps reading and keyboard order coherent on compact layouts and preserves the normal desktop composition.
+
+The opt-in `html.has-contact-layout #contact` rules in `sections/reviews-contact.css` remove only compact-layout spacing duplication: the introduction's bottom padding and paragraph margin become zero, leaving the existing 40px grid gap; grid-item bottom margins become zero, leaving 20px field gaps. The message group outside the grid keeps its own 25px margin. These are Contact-specific approved values, not shared spacing-token changes. The endpoint, channel, field attributes, quote controller and submission logic are unchanged.
+
+### Reviews Controls
+
+`BH.initReviewsSlider` keeps the original single-card, manually controlled carousel. It reuses the first original group of seven buttons and reserves one equal slot in each card, removing redundant control copies from the runtime DOM. On a manual change, the same group moves before the previous card becomes inert. A focused button retains its identity and focus without unnecessary scrolling. A local focus handler measures the existing header offset/height to keep controls clear when returning with the keyboard; it changes neither the header nor the form's own focus policy.
+
+The runtime uses native grouped buttons instead of incomplete tabs. The current picker has `aria-disabled` but remains in the tab order; activating it is a no-op. The carousel and slides have accessible labels, and one hidden polite status announces manual changes. There is no autoplay, duplicated listener set or persistent storage. The existing `data-review-slider-ready` guard mounts once. If the optional initializer is missing, the original first-card fallback remains readable and unrelated initializers still run.
+
+The approved styles are opt-in under `html.has-review-controls #reviews`. Visible dots remain 8x8px and the active pill 28x8px; transparent targets are 24x44px (28x44px active), separated by 4px. Arrow controls retain their 44x44px size and original shared appearance. The author/control row retains its existing 20px spacing and can wrap locally rather than invade the adjacent column. Zero-minimum grid containment prevents the original intrinsic-width cut in narrow layouts.
+
+At widths up to 1024px, only the waveform is hidden and the existing three-blue-dot `Client Feedback` pill is centered, without reserved waveform height. Desktop preserves its original waveform and header arrangement. Client quotes, names, project functions, ratings, materials and normal slide animations are unchanged. No shared button token, Contact rule or other section adopts these review-specific dimensions.
 
 ### Feature Modules
 
 Current module groups:
 
 - `assets/js/modules/assistant/` separates curated public knowledge, pure routing, transactional session memory, response/handoff formatting, DOM interaction and bootstrap/fallback behavior. `BH.initFloatingAssistant` remains the landing initializer; the QR tool does not mount this feature.
+- `assistant/assistant-layout.js` owns responsive contact placement through `Assistant.mountLayout`. Up to 1024px it moves the original widget before mobile navigation and the original WhatsApp link into the panel header, without cloning either node. It restores both original parents on desktop and preserves focus and drafts across resizes. Its opt-in `has-header-assistant` CSS lives in `sections/floating-assistant.css`; the scrolling header, local positions, footer/focus visibility and contact-field clearance belong to this variant, not shared tokens or hero styles. The bootstrap mounts it once for both normal and fallback modes. If the module or its header targets are unavailable, the original floating arrangement remains usable; late module loading can recover placement without rebuilding the conversation.
 - `assets/js/modules/forms/` separates the project quote form from the newsletter handoff while preserving `BH.initFormHandler`.
 - `assets/js/modules/effects/` owns separate star, comet, testimonial signal and tactical-grid effects, with a shared visibility lifecycle and explicit field teardown.
 - `assets/js/modules/reveal.js` is the shared reveal engine.
@@ -206,6 +251,8 @@ Current module groups:
 - `assets/js/tools/qr-studio.js` owns QR Studio behavior and stays independent from the landing app bootstrap.
 
 The project modal moves focus inside when opened, contains Tab/Shift+Tab, isolates background siblings using `inert`, and restores the opener on close. Pre-existing inert states are preserved. Its close button, backdrop, Escape key, and contextual WhatsApp inquiry action remain available.
+
+The modal captures the actual activation scroll position before locking the body. Closing restores it immediately and on the next frame without smooth scrolling. If viewport dimensions or root font changed while open, the connected opener keeps its previous viewport offset instead of restoring a stale absolute coordinate. Fresh pointer, touch, wheel or keyboard input cancels the deferred restoration. Body scroll anchoring is disabled only while the modal is open; the modal's own content still resets on each project.
 
 ### Scroll Reveal Behavior
 
@@ -285,7 +332,7 @@ Only the public file allowlist described in [Development](DEVELOPMENT.md#publica
 
 ## Performance Notes
 
-- The hero uses a local Three.js/WebGPU renderer with a static fallback image for unsupported browsers.
+- The hero uses a local Three.js/WebGPU renderer with a static fallback image for unsupported browsers and reduced motion.
 - About section planet textures use WebP versions for lighter animation cost.
 - Orbital movement keeps the original front/back timing while using compositor-friendly translation.
 - About orbit animation pauses when the section is outside the viewport or the tab is hidden.

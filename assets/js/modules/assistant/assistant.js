@@ -8,6 +8,8 @@
         const { widget, panel, toggle, close, messages, form, input, chips } = elements;
         if (fallbacks.has(widget)) return;
         const original = messages.innerHTML;
+        const status = widget.querySelector('.assistant-status');
+        const originalStatus = status.textContent;
         messages.replaceChildren();
         const message = document.createElement('div');
         message.className = 'assistant-message bot';
@@ -25,7 +27,6 @@
         input.disabled = true;
         form.querySelector('[type="submit"]').disabled = true;
         chips.forEach(chip => { chip.disabled = true; });
-        const status = widget.querySelector('.assistant-status');
         status.textContent = 'Direct contact available';
         let focusFrame = 0;
         const focusClose = () => {
@@ -67,18 +68,20 @@
             input.disabled = false;
             form.querySelector('[type="submit"]').disabled = false;
             chips.forEach(chip => { chip.disabled = false; });
-            status.textContent = 'Project routing online';
+            status.textContent = originalStatus;
             delete widget.dataset.assistantReady;
         });
     }
 
     BH.initFloatingAssistant = function initFloatingAssistant() {
         const widget = document.querySelector('[data-floating-assistant]');
-        if (!widget || widget.dataset.assistantReady === 'true') return;
+        if (!widget) return;
         const elements = { widget };
         for (const key of ['panel', 'toggle', 'close', 'messages', 'form', 'input']) elements[key] = widget.querySelector('[data-assistant-' + key + ']');
         elements.chips = Array.from(widget.querySelectorAll('[data-assistant-question]'));
         if (!elements.panel || !elements.toggle || !elements.close || !elements.messages || !elements.form || !elements.input) return;
+        if (typeof Assistant.mountLayout === 'function') Assistant.mountLayout(elements);
+        if (widget.dataset.assistantReady === 'true') return;
         const data = BH.assistantData;
         if (!data?.links || !data.serviceCatalog || !data.limits || !['createRouter', 'createSession', 'createHandoff', 'mountUi'].every(key => typeof Assistant[key] === 'function')) {
             mountFallback(elements);

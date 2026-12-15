@@ -157,6 +157,8 @@ test('missing assistant modules expose a working contact fallback instead of a d
             assert.equal(await page.locator('[data-assistant-toggle]').getAttribute('aria-expanded'), 'false');
             await page.addScriptTag({ content: await read(file) });
             await page.evaluate(() => window.BlackholeSystems.initFloatingAssistant());
+            assert.equal(await page.locator('.assistant-status').textContent(), 'Help with your project');
+            assert.equal(await page.locator('.header-container [data-floating-assistant]').count(), 1);
             await page.locator('[data-assistant-toggle]').click();
             await send(page, 'I need a website');
             assert.match(await wa(page), /I need a website/);

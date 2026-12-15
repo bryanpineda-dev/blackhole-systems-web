@@ -59,6 +59,18 @@
     opacity: 0;
 }
 
+@media (prefers-reduced-motion: reduce) {
+    .hero-section.is-webgpu-ready .hero-fallback-image {
+        opacity: 1;
+        transition: none;
+    }
+
+    .hero-section.is-webgpu-ready .hero-blackhole-stage {
+        opacity: 0;
+        transition: none;
+    }
+}
+
 .video-overlay { 
     position: absolute; 
     top: 0; left: 0; 

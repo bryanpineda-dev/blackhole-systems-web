@@ -151,20 +151,21 @@ test('standalone boot isolates failures and does not rerun successful modules', 
     });
 });
 
-test('loader preserves its normal timing and emits completion only once', async () => {
-    await withPage({ fixture: '<body class="is-loading"><div id="page-loader"></div></body>' }, async (page) => {
+test('loader uses the shorter normal timing and emits completion only once', async () => {
+    await withPage({ reducedMotion: 'no-preference', fixture: '<body class="is-loading"><div id="page-loader"></div></body>' }, async (page) => {
         await freezeClock(page);
         await addScripts(page, ['assets/js/modules/loader.js']);
         await page.evaluate(() => {
             window.completions = 0;
             document.addEventListener('blackhole:loader-complete', () => window.completions++);
             window.BlackholeSystems.initPageLoader();
+            window.BlackholeSystems.initPageLoader();
         });
-        await page.clock.runFor(849);
+        await page.clock.runFor(299);
         assert.equal(await page.locator('#page-loader.is-hiding').count(), 0);
         await page.clock.runFor(1);
         assert.equal(await page.locator('#page-loader.is-hiding').count(), 1);
-        await page.clock.runFor(850);
+        await page.clock.runFor(250);
         assert.equal(await page.locator('#page-loader').count(), 0);
         await page.evaluate(() => window.BlackholeSystems.completePageLoader());
         await page.clock.runFor(2200);
@@ -173,18 +174,41 @@ test('loader preserves its normal timing and emits completion only once', async 
 });
 
 test('loader maximum wait still releases a page without a load event', async () => {
-    await withPage({ fixture: '<body class="is-loading"><div id="page-loader"></div></body>' }, async (page) => {
+    await withPage({ reducedMotion: 'no-preference', fixture: '<body class="is-loading"><div id="page-loader"></div></body>' }, async (page) => {
         await freezeClock(page);
         await addScripts(page, ['assets/js/modules/loader.js']);
         await page.evaluate(() => {
             Object.defineProperty(document, 'readyState', { configurable: true, value: 'loading' });
             window.BlackholeSystems.initPageLoader();
         });
-        await page.clock.runFor(3051);
+        await page.clock.runFor(2451);
         assert.equal(await page.locator('#page-loader').count(), 0);
         assert.equal(await page.locator('body.is-loading').count(), 0);
     });
 });
+
+for (const live of [false, true]) {
+    test(`loader releases without animation for ${live ? 'live' : 'initial'} reduced motion`, async () => {
+        await withPage({ reducedMotion: live ? 'no-preference' : 'reduce', fixture: '<body class="is-loading"><div id="page-loader"></div></body>' }, async page => {
+            await freezeClock(page);
+            await addScripts(page, ['assets/js/modules/loader.js']);
+            await page.evaluate(() => {
+                window.completions = 0;
+                document.addEventListener('blackhole:loader-complete', () => window.completions++);
+                window.BlackholeSystems.initPageLoader();
+            });
+            if (live) {
+                assert.equal(await page.locator('#page-loader').count(), 1);
+                await page.emulateMedia({ reducedMotion: 'reduce' });
+                await page.clock.runFor(20);
+            }
+            assert.equal(await page.locator('#page-loader').count(), 0);
+            await page.clock.runFor(3000);
+            await page.evaluate(() => window.BlackholeSystems.completePageLoader());
+            assert.equal(await page.evaluate(() => window.completions), 1);
+        });
+    });
+}
 
 for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
     test(`header logo follows the project header band at ${viewport.width}px regardless of archive height`, async () => {
@@ -221,8 +245,10 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
             await page.waitForFunction(() => document.querySelector('.site-header').classList.contains('in-deploy-zone'));
             await scrollToPosition('after');
             await page.waitForFunction(() => !document.querySelector('.site-header').classList.contains('in-deploy-zone'));
-            await page.waitForFunction((expected) => getComputedStyle(document.querySelector('.logo-wrapper')).opacity === expected,
-                viewport.width <= 768 ? '0' : '1');
+            await page.waitForFunction(() => getComputedStyle(document.querySelector('.logo-wrapper')).opacity === '1');
+            if (viewport.width <= 1024) {
+                assert.equal(await page.locator('.logo-icon').evaluate(element => getComputedStyle(element).opacity), '1');
+            }
             await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
             await page.waitForFunction(() => !document.querySelector('.site-header').classList.contains('scrolled') &&
                 getComputedStyle(document.querySelector('.logo-wrapper')).opacity === '1');
@@ -584,6 +610,36 @@ test('quote form blocks concurrent submissions and clears values only after conf
     });
 });
 
+test('budget choices keep their meaning in the existing lead payload', async () => {
+    await withForm(async (page, submit) => {
+        assert.equal(await page.locator('label[for="optionalRange"]').textContent(), 'Budget (optional)');
+        for (const choice of ['', 'Budget to be defined', 'Budget included in the brief']) {
+            await page.locator('#firstName').fill('Test');
+            await page.locator('#lastName').fill('Blackhole');
+            await page.locator('#email').fill('qa@example.invalid');
+            await page.locator('#message').fill('Simulated budget context');
+            await page.locator('#optionalRange').selectOption(choice);
+            await submit();
+            assert.equal(await page.evaluate(() => window.requests.at(-1).payload.budget_range), choice);
+            assert.equal(await page.locator('[data-form-status]').textContent(), 'Sending your project details...');
+            await page.evaluate(() => window.resolveRequest());
+            assert.match(await page.locator('#formSubmitBtn').textContent(), /REQUEST RECEIVED/);
+            assert.equal(await page.locator('[data-form-status]').textContent(), 'Test accepted');
+            await page.clock.runFor(4200);
+        }
+    });
+});
+
+test('quote fallback receipt copy confirms an inquiry rather than an automatic quotation', async () => {
+    await withForm(async (page, submit) => {
+        await page.evaluate(() => { window.fetch = async () => ({ ok: true, json: async () => ({ ok: true }) }); });
+        await submit();
+        await page.waitForFunction(() => document.querySelector('[data-form-status]').dataset.status === 'success');
+        assert.equal(await page.locator('[data-form-status]').textContent(),
+            'Your request was received. I will review your project details and get in touch.');
+    });
+});
+
 for (const timeout of [undefined, 75, 'invalid']) {
     test(`quote timeout (${timeout ?? 'default'}) aborts, preserves values and permits a manual retry`, async () => {
         await withForm(async (page, submit) => {
@@ -653,7 +709,7 @@ test('invalid form data and missing endpoint never send a request', async () => 
         await submit();
         assert.equal(await page.evaluate(() => window.requests.length), 0);
         assert.equal(await page.locator('#formSubmitBtn').isDisabled(), false);
-        assert.match(await page.locator('[data-form-status]').textContent(), /not configured/);
+        assert.match(await page.locator('[data-form-status]').textContent(), /currently unavailable.*WhatsApp/);
     });
 });
 
@@ -743,7 +799,7 @@ test('quote null JSON response is a recoverable failure rather than a raw parsin
         await page.evaluate(() => { window.fetch = async () => ({ ok: true, json: async () => null }); });
         await submit();
         await page.waitForFunction(() => document.querySelector('[data-form-status]').dataset.status === 'error');
-        assert.match(await page.locator('[data-form-status]').textContent(), /could not be transmitted/);
+        assert.match(await page.locator('[data-form-status]').textContent(), /could not be sent.*details were kept/);
         assert.equal(await page.locator('#firstName').inputValue(), 'Test');
         assert.equal(await page.locator('#formSubmitBtn').isDisabled(), false);
     });

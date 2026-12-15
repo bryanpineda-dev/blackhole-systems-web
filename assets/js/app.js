@@ -17,6 +17,9 @@
     const initializers = [
         'initPageLoader',
         'initProjectFilter',
+        'initProjectLayout',
+        'initTextReflow',
+        'initContactLayout',
         'initScrollReveal',
         'initAboutOrbitObserver',
         'initTechCoinsObserver',
