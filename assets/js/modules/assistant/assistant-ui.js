@@ -10,7 +10,7 @@
         const whatsapp = widget.querySelector('.assistant-whatsapp');
         let focusFrame = 0;
         let busy = false;
-        let language = 'en';
+        let language = BH.I18n?.locale() || 'en';
 
         function addMessage(type, content, forceScroll = false) {
             const follow = forceScroll || messages.scrollHeight - messages.scrollTop - messages.clientHeight < 32;
@@ -100,7 +100,7 @@
             widget.classList.add('is-open');
             panel.setAttribute('aria-hidden', 'false');
             toggle.setAttribute('aria-expanded', 'true');
-            toggle.setAttribute('aria-label', 'Close Blackhole assistant');
+            toggle.setAttribute('aria-label', BH.I18n?.translate('assistant.close', 'Close Blackhole assistant', {}, language) || 'Close Blackhole assistant');
             focusCloseWhenVisible();
         }
 
@@ -111,7 +111,7 @@
             widget.classList.remove('is-open');
             panel.setAttribute('aria-hidden', 'true');
             toggle.setAttribute('aria-expanded', 'false');
-            toggle.setAttribute('aria-label', 'Open Blackhole assistant');
+            toggle.setAttribute('aria-label', BH.I18n?.translate('assistant.open', 'Open Blackhole assistant', {}, language) || 'Open Blackhole assistant');
             if (restore) toggle.focus({ preventScroll: true });
         }
 

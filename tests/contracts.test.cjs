@@ -26,14 +26,14 @@ test('all authored JavaScript files pass syntax validation', () => {
 test('local HTML resources, links and CSS imports resolve', () => {
     const check = (file, reference) => {
         if (/^(?:https?:|\/\/|#|mailto:|tel:|data:)/.test(reference)) return;
-        let target = path.resolve(path.dirname(path.join(root, file)), reference.split(/[?#]/)[0]);
+        let target = reference.startsWith('/') ? path.join(root, reference.split(/[?#]/)[0].slice(1)) : path.resolve(path.dirname(path.join(root, file)), reference.split(/[?#]/)[0]);
         if (fs.existsSync(target) && fs.statSync(target).isDirectory()) target = path.join(target, 'index.html');
         assert.ok(fs.existsSync(target), `${file}: missing ${reference}`);
     };
-    for (const file of ['index.html', 'tools/blackhole-qr/index.html']) {
+    for (const file of ['index.html', 'es/index.html', 'tools/blackhole-qr/index.html', 'es/herramientas/generador-qr/index.html']) {
         const source = read(file);
         for (const match of source.matchAll(/\b(?:src|href)\s*=\s*["']([^"']+)["']/gi)) check(file, match[1]);
-        const ids = [...source.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]);
+        const ids = [...source.matchAll(/\sid=["']([^"']+)["']/g)].map((match) => match[1]);
         assert.equal(new Set(ids).size, ids.length, `${file}: duplicate IDs`);
         for (const match of source.matchAll(/<script\b[^>]*\btype=["'](?:application\/ld\+json|importmap)["'][^>]*>([\s\S]*?)<\/script>/gi)) {
             assert.doesNotThrow(() => JSON.parse(match[1]));

@@ -34,14 +34,15 @@ for (const kind of ['landing', 'qr']) for (const width of [1440, 390]) {
             assert.ok(files.indexOf('assets/css/components.css') < files.indexOf('assets/css/responsive-shared.css'));
             assert.ok(files.indexOf('assets/css/fonts.css') < files.indexOf('assets/css/icons.css'));
             const sections = files.filter(file => file.startsWith('assets/css/sections/'));
+            assert.equal(files.at(-1), 'assets/css/locale.css');
             if (kind === 'qr') {
                 assert.deepEqual(sections, []);
                 assert.equal(files.includes('assets/css/style.css'), false);
                 assert.equal(files.includes('assets/css/responsive.css'), false);
-                assert.equal(files.at(-1), 'assets/css/tools/qr-studio.css');
+                assert.equal(files.at(-2), 'assets/css/tools/qr-studio.css');
             } else {
                 assert.equal(sections.length, 9);
-                assert.equal(files.at(-1), 'assets/css/responsive.css');
+                assert.equal(files.at(-2), 'assets/css/responsive.css');
             }
             await page.locator('#page-loader').waitFor({ state: 'detached' });
             const shared = await page.evaluate(() => ({

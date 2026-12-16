@@ -70,7 +70,7 @@ test('an enlarged first load uses the authored 16px baseline, not the startup fo
     assert.match(css, /html\s*\{[^}]*font-size:\s*16px/s);
 });
 
-for (const missing of ['root', 'body', 'projects', 'MutationObserver', 'requestAnimationFrame']) {
+for (const missing of ['root', 'body', 'MutationObserver', 'requestAnimationFrame']) {
     test(`missing ${missing} leaves original content intact`, () => {
         const state = runtime({ missing }); state.init();
         assert.equal(state.body.children.length, 0); assert.equal(state.observers.length, 0);
@@ -79,12 +79,22 @@ for (const missing of ['root', 'body', 'projects', 'MutationObserver', 'requestA
     });
 }
 
-test('text reflow runs after projects and before reveals, only on the landing', () => {
+test('standalone pages detect enlarged text without project-label observers', () => {
+    const state = runtime({ missing: 'projects', font: 32 }); state.init();
+    assert.equal(state.body.children.length, 1); assert.equal(state.observers.length, 1);
+    assert.ok(state.html.hasAttribute('data-text-reflow-enlarged'));
+    assert.equal(state.label.innerHTML, 'LIVE_URL');
+});
+
+test('text reflow runs before locale controls and is available on the standalone QR page', () => {
     const app = fs.readFileSync(path.join(root, 'assets/js/app.js'), 'utf8');
     assert.ok(app.indexOf("'initProjectLayout'") < app.indexOf("'initTextReflow'"));
     assert.ok(app.indexOf("'initTextReflow'") < app.indexOf("'initScrollReveal'"));
     const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
     assert.ok(html.indexOf('text-reflow.js?v=') < html.indexOf('assets/js/app.js?v='));
-    assert.equal(fs.readFileSync(path.join(root, 'tools/blackhole-qr/index.html'), 'utf8').includes('text-reflow.js'), false);
+    const qr = fs.readFileSync(path.join(root, 'tools/blackhole-qr/index.html'), 'utf8');
+    assert.ok(qr.includes('text-reflow.js'));
+    assert.ok(qr.indexOf('text-reflow.js') < qr.indexOf('page-boot.js'));
+    assert.ok(app.indexOf("'initTextReflow'") < app.indexOf("'initLocaleControls'"));
     assert.equal(source.includes('innerWidth'), false);
 });

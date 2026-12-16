@@ -110,7 +110,7 @@ VERSION="$(node -p "require('./package.json').version")" &&
 git -c core.autocrlf=false -c core.eol=lf archive --format=zip \
   --output="../blackhole-systems-web-v${VERSION}.zip" \
   "v${VERSION}" -- \
-  .htaccess index.html assets tools robots.txt sitemap.xml site.webmanifest
+    .htaccess index.html assets tools es robots.txt sitemap.xml site.webmanifest
 ```
 
 This uses [Git's archive command](https://git-scm.com/docs/git-archive) without a site build step or additional packaging dependency. Per-command line-ending settings keep exported text in LF independently of local Windows checkout preferences; they do not change repository configuration or working files. `index.html` and `.htaccess` are at the ZIP root, not inside a repository-named folder. The public asset tree retains its font/icon/vendor licenses and provenance. Root README, project documentation/screenshots, tests, scripts, package files, Git metadata, dependencies and ignored lab artifacts are outside the allowlist.
@@ -125,7 +125,7 @@ An archive prepared before its release commit/tag is a candidate only. Record it
 
 The site can be hosted as static files. The HTML metadata targets `blackholesys.com`; that does not establish that the domain or a preview is currently deployed.
 
-- Publish `.htaccess`, the root HTML, `assets/`, `tools/`, `robots.txt`, `sitemap.xml` and `site.webmanifest`. Preserve their relative paths.
+- Publish `.htaccess`, the root HTML, `assets/`, `tools/`, `es/`, `robots.txt`, `sitemap.xml` and `site.webmanifest`. Preserve their relative paths.
 - Keep `.git/`, `node_modules/`, tests, scripts, development documentation and local review artifacts outside the hosted public document root. README screenshots are documentation assets, not runtime dependencies.
 - Configure HTTPS and verify the required browser capabilities and static fallback on the real host.
 - Confirm HTTP requests for the apex host redirect to HTTPS without a loop and preserve paths/query strings; confirm existing validation paths under `.well-known` remain untouched. These checks require the actual server, not the intercepted browser fixtures.

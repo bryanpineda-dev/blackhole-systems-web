@@ -4,6 +4,7 @@
  */
 (function initBlackholeQrStudio() {
     'use strict';
+    const t = (key, fallback, values) => window.BlackholeSystems?.I18n?.translate(key, fallback, values) ?? fallback;
 
     const form = document.querySelector('[data-qr-form]');
     const preview = document.querySelector('[data-qr-preview]');
@@ -66,7 +67,7 @@
 
     if (!form || !preview || typeof window.QRCodeStyling !== 'function') {
         if (statusMessage) {
-            statusMessage.textContent = 'QR engine unavailable. Please reload the tool.';
+            statusMessage.textContent = t('qr.unavailable', 'QR engine unavailable. Please reload the tool.');
             statusMessage.classList.add('is-error');
         }
         return;
@@ -292,8 +293,8 @@
 
         if (indicators.size) indicators.size.textContent = `${size}px`;
         if (indicators.margin) indicators.margin.textContent = String(margin);
-        if (indicators.type) indicators.type.textContent = state.type.toUpperCase();
-        if (indicators.length) indicators.length.textContent = `${payload.data.length} chars`;
+        if (indicators.type) indicators.type.textContent = t('qr.type.' + state.type, state.type.toUpperCase());
+        if (indicators.length) indicators.length.textContent = t('qr.characters', `${payload.data.length} chars`, { count: payload.data.length });
     }
 
     function getPreviewAvailableSize() {
@@ -366,9 +367,9 @@
 
             fitPreviewToPanel(visualSize);
 
-            setStatus(payload.fallback ? 'Preview uses safe sample content until you complete the field.' : 'Ready. Static QR generated locally.');
+            setStatus(payload.fallback ? t('qr.sample', 'Preview uses safe sample content until you complete the field.') : t('qr.ready', 'Ready. Static QR generated locally.'));
         } catch (error) {
-            setStatus('This content is too large for the current QR settings. Shorten it and try again.', true);
+            setStatus(t('qr.large', 'This content is too large for the current QR settings. Shorten it and try again.'), true);
         }
     }
 
@@ -398,12 +399,12 @@
         }
 
         if (!file.type.startsWith('image/')) {
-            setStatus('Logo file must be an image.', true);
+            setStatus(t('qr.logoType', 'Logo file must be an image.'), true);
             return;
         }
 
         if (file.size > 2 * 1024 * 1024) {
-            setStatus('Logo file is too large. Use an image below 2 MB.', true);
+            setStatus(t('qr.logoSize', 'Logo file is too large. Use an image below 2 MB.'), true);
             return;
         }
 
@@ -422,7 +423,7 @@
     function removeLogo() {
         state.logoDataUrl = '';
         if (fields.logo) fields.logo.value = '';
-        if (indicators.logoName) indicators.logoName.textContent = 'No logo selected';
+        if (indicators.logoName) indicators.logoName.textContent = t('qr.noLogo', 'No logo selected');
         if (indicators.removeLogo) indicators.removeLogo.disabled = true;
         renderQrNow();
     }

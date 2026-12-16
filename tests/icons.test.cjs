@@ -20,7 +20,7 @@ test('local icon sources, checksums and generated sprite are reproducible offlin
 test('every static and dynamically referenced icon exists, with no unused catalog entries', () => {
     const manifest = JSON.parse(read('assets/icons/manifest.json'));
     const ids = new Set(manifest.icons.map(icon => icon.id)), referenced = new Set();
-    const files = ['index.html', 'tools/blackhole-qr/index.html', ...walk('assets/js').filter(file => file.endsWith('.js'))];
+    const files = ['index.html', 'es/index.html', 'tools/blackhole-qr/index.html', 'es/herramientas/generador-qr/index.html', ...walk('assets/js').filter(file => file.endsWith('.js'))];
     for (const file of files) {
         const source = read(file);
         for (const [id] of source.matchAll(/\b(?:ri-[a-z0-9-]+|fa-[a-z0-9-]+)\b/g)) {
@@ -31,7 +31,8 @@ test('every static and dynamically referenced icon exists, with no unused catalo
         for (const [, attrs, body] of source.matchAll(/<i\b([^>]*)>([\s\S]*?)<\/i>/g)) {
             if (!/\b(?:ri-|fa-)/.test(attrs)) continue;
             assert.ok(/\bbh-icon\b/.test(attrs), `${file}: missing icon wrapper class`);
-            assert.ok(body.includes('<svg') && body.includes('assets/icons/icons.svg'), `${file}: missing local SVG`);
+            const localizedSprite = body.includes('${iconUrl}') && /const iconUrl = BH\.I18n\?\.assetUrl\('assets\/icons\/icons\.svg\?v=1\.0\.10'\)/.test(source);
+            assert.ok(body.includes('<svg') && (body.includes('assets/icons/icons.svg') || localizedSprite), `${file}: missing local SVG`);
             assert.ok(body.includes('aria-hidden="true"') && body.includes('focusable="false"'));
         }
     }

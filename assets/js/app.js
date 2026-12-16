@@ -19,6 +19,7 @@
         'initProjectFilter',
         'initProjectLayout',
         'initTextReflow',
+        'initLocaleControls',
         'initContactLayout',
         'initScrollReveal',
         'initAboutOrbitObserver',

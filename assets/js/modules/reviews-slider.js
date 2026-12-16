@@ -1,6 +1,7 @@
 /** Client feedback carousel with shared controls and retained keyboard focus. */
 (function (BH) {
     'use strict';
+    const t = (key, fallback, values) => BH.I18n?.translate(key, fallback, values) ?? fallback;
 
     BH.initReviewsSlider = function initReviewsSlider() {
         const slider = document.querySelector('[data-review-slider]');
@@ -32,15 +33,15 @@
         controls.setAttribute('role', 'group');
         const pickers = controls.querySelector('.review-dots');
         pickers.setAttribute('role', 'group');
-        pickers.setAttribute('aria-label', 'Choose client feedback');
+        pickers.setAttribute('aria-label', t('reviews.choose', 'Choose client feedback'));
         dots.forEach((dot, index) => {
             dot.removeAttribute('aria-selected');
-            dot.setAttribute('aria-label', 'Show feedback from ' + names[index] + ' (' + (index + 1) + ' of ' + cards.length + ')');
+            dot.setAttribute('aria-label', t('reviews.show', 'Show feedback from ' + names[index] + ' (' + (index + 1) + ' of ' + cards.length + ')', { name: names[index], index: index + 1, count: cards.length }));
         });
         cards.forEach((card, index) => {
             card.setAttribute('role', 'group');
             card.setAttribute('aria-roledescription', 'slide');
-            card.setAttribute('aria-label', names[index] + ', ' + (index + 1) + ' of ' + cards.length);
+            card.setAttribute('aria-label', t('reviews.card', names[index] + ', ' + (index + 1) + ' of ' + cards.length, { name: names[index], index: index + 1, count: cards.length }));
         });
 
         const status = document.createElement('div');
@@ -73,7 +74,7 @@
             });
             track.classList.add('is-ready');
             if (keepFocus && document.activeElement !== focus) focus.focus({ preventScroll: true });
-            if (hasRendered) status.textContent = 'Feedback ' + (activeIndex + 1) + ' of ' + cards.length + ': ' + names[activeIndex];
+            if (hasRendered) status.textContent = t('reviews.status', 'Feedback ' + (activeIndex + 1) + ' of ' + cards.length + ': ' + names[activeIndex], { name: names[activeIndex], index: activeIndex + 1, count: cards.length });
             hasRendered = true;
         }
 

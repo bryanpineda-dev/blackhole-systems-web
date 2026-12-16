@@ -26,7 +26,7 @@
         function updateCount() {
             const cards = [...grid.querySelectorAll('.dossier-card')];
             number.textContent = String(media.matches ? cards.filter(card => !card.hidden).length : cards.length);
-            label.textContent = media.matches ? ' / ' + cards.length + ' projects visible' : originalLabel;
+            label.textContent = media.matches ? (BH.I18n?.translate('project.visible', ' / ' + cards.length + ' projects visible', { count: cards.length }) || ' / ' + cards.length + ' projects visible') : originalLabel;
             buttons.forEach((button, index) => {
                 if (media.matches) button.setAttribute('aria-pressed', String(button.classList.contains('active')));
                 else if (originalPressed[index] === null) button.removeAttribute('aria-pressed');

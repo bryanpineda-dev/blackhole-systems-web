@@ -4,6 +4,7 @@
  */
 (function (namespace) {
     'use strict';
+    const t = (key, fallback, values) => window.BlackholeSystems?.I18n?.translate(key, fallback, values) ?? fallback;
 
     const renderList = namespace.renderList;
     const renderProjectMeta = namespace.renderProjectMeta;
@@ -99,6 +100,7 @@
 
         function openModal(project, trigger) {
             if (!project) return;
+            project = window.BlackholeSystems?.I18n?.project(project) || project;
             window.cancelAnimationFrame(scrollFrame);
             scrollFrame = 0;
             if (!modal.classList.contains('is-open')) {
@@ -137,9 +139,9 @@
             }
 
             if (modalFields.inquiry) {
-                const message = `Hi Bryan! I saw ${project.name} (${project.id}) in the Blackhole Systems portfolio and would like to discuss a similar build.\n\nI'd like to share my idea and explore the scope, timeline, and next steps.\n\nhttps://blackholesys.com/#deployments`;
+                const message = t('project.inquiry', `Hi Bryan! I saw ${project.name} (${project.id}) in the Blackhole Systems portfolio and would like to discuss a similar build.\n\nI'd like to share my idea and explore the scope, timeline, and next steps.\n\nhttps://blackholesys.com/#deployments`, { name: project.name, id: project.id });
                 modalFields.inquiry.href = `https://wa.me/50670827504?text=${encodeURIComponent(message)}`;
-                modalFields.inquiry.setAttribute('aria-label', `Discuss a build similar to ${project.name} on WhatsApp`);
+                modalFields.inquiry.setAttribute('aria-label', t('project.inquiryLabel', `Discuss a build similar to ${project.name} on WhatsApp`, { name: project.name }));
             }
 
             modal.classList.add('is-open');

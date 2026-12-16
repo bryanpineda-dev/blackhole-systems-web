@@ -4,7 +4,7 @@
     BH.initTextReflow = function initTextReflow() {
         const root = document.documentElement;
         const projects = document.getElementById('deployments');
-        if (!root || !document.body || !projects || root.hasAttribute('data-text-reflow-ready') ||
+        if (!root || !document.body || root.hasAttribute('data-text-reflow-ready') ||
             typeof window.MutationObserver !== 'function' || typeof window.requestAnimationFrame !== 'function') return;
 
         root.setAttribute('data-text-reflow-ready', 'true');
@@ -20,7 +20,7 @@
             // base.css defines 16px; an already enlarged first load must also reflow.
             const enlarged = parseFloat(window.getComputedStyle(root).fontSize) > 16.01;
             root.toggleAttribute('data-text-reflow-enlarged', enlarged);
-            projects.querySelectorAll('.d-actions > .btn-terminal-sm > span, .project-modal-actions > .btn-terminal-sm > span').forEach(node => {
+            projects?.querySelectorAll('.d-actions > .btn-terminal-sm > span, .project-modal-actions > .btn-terminal-sm > span').forEach(node => {
                 const prior = labels.get(node), text = node.textContent;
                 if (enlarged) {
                     if (prior && prior.text === text && node.innerHTML === prior.formatted) return;
@@ -47,7 +47,7 @@
             new window.MutationObserver(schedule).observe(root, { attributes: true, attributeFilter: ['style', 'class'] });
             window.addEventListener('resize', schedule);
         }
-        new window.MutationObserver(schedule).observe(projects, { subtree: true, childList: true });
+        if (projects) new window.MutationObserver(schedule).observe(projects, { subtree: true, childList: true });
         sync();
     };
 })(window.BlackholeSystems = window.BlackholeSystems || {});

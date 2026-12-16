@@ -2,6 +2,7 @@
 (function (BH) {
     'use strict';
     const Assistant = BH.Assistant = BH.Assistant || {};
+    const t = (key, fallback) => BH.I18n?.translate(key, fallback) ?? fallback;
     const fallbacks = new WeakMap();
 
     function mountFallback(elements) {
@@ -15,19 +16,19 @@
         message.className = 'assistant-message bot';
         const bubble = document.createElement('div');
         bubble.className = 'assistant-bubble';
-        bubble.textContent = 'The assistant is unavailable right now. You can still contact Bryan directly. ';
+        bubble.textContent = t('assistant.unavailable', 'The assistant is unavailable right now. You can still contact Bryan directly. ');
         const link = document.createElement('a');
         link.href = widget.querySelector('.assistant-whatsapp').href;
         link.target = '_blank';
         link.rel = 'noopener';
-        link.textContent = 'Open WhatsApp';
+        link.textContent = t('assistant.whatsapp', 'Open WhatsApp');
         bubble.appendChild(link);
         message.appendChild(bubble);
         messages.appendChild(message);
         input.disabled = true;
         form.querySelector('[type="submit"]').disabled = true;
         chips.forEach(chip => { chip.disabled = true; });
-        status.textContent = 'Direct contact available';
+        status.textContent = t('assistant.direct', 'Direct contact available');
         let focusFrame = 0;
         const focusClose = () => {
             focusFrame = 0;
@@ -44,7 +45,7 @@
             widget.classList.toggle('is-open', open);
             panel.setAttribute('aria-hidden', String(!open));
             toggle.setAttribute('aria-expanded', String(open));
-            toggle.setAttribute('aria-label', open ? 'Close Blackhole assistant' : 'Open Blackhole assistant');
+            toggle.setAttribute('aria-label', open ? t('assistant.close', 'Close Blackhole assistant') : t('assistant.open', 'Open Blackhole assistant'));
             if (open) focusClose();
             else toggle.focus({ preventScroll: true });
         };

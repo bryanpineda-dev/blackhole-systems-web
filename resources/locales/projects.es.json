@@ -1,0 +1,419 @@
+{
+  "BH-001": {
+    "industry": "Institucional / Servicios sindicales",
+    "type": "Portal institucional + sistema modular WordPress",
+    "summary": "Plataforma modular para SEBANA que conecta el sitio institucional con reservas de centros de recreo, solicitudes de afiliación y citas.",
+    "built": [
+      "Sitio institucional y gestión de contenido",
+      "Reservas de centros de recreo con disponibilidad y facturación",
+      "Solicitudes de afiliación y revisión administrativa",
+      "Flujos de citas de psicología y viáticos"
+    ],
+    "systems": [
+      "SEBANA Matriz: arquitectura modular WordPress",
+      "Flujos PHP propios para formularios y administración",
+      "Proceso de reserva e integración de pasarela de pagos",
+      "Paneles para la operación institucional"
+    ]
+  },
+  "BH-002": {
+    "industry": "Moda / Comercio",
+    "type": "Tienda en línea + punto de venta",
+    "summary": "Tienda y punto de venta con inventario compartido en WooCommerce, descuentos, comprobantes digitales, créditos y apartados.",
+    "built": [
+      "Tienda, catálogo y proceso de compra propios",
+      "Ventas en local con tallas, colores y descuentos",
+      "Seguimiento de créditos y apartados en un panel propio",
+      "Comprobantes digitales para compartir por WhatsApp"
+    ],
+    "systems": [
+      "Plugin PHP propio para WordPress y WooCommerce",
+      "Inventario compartido y reservas temporales de existencias",
+      "Registro de efectivo y transferencias, con enlaces de pago AFINIA",
+      "Historial de ventas y recuperación de comprobantes"
+    ]
+  },
+  "BH-003": {
+    "industry": "Salud / Enfermería",
+    "type": "Sitio informativo + sistema de reservas",
+    "summary": "Sitio de servicios de enfermería con un sistema de reservas desarrollado en PHP y seguimiento desde un panel privado.",
+    "built": [
+      "Sitio informativo centrado en los servicios",
+      "Reservas de citas de enfermería",
+      "Panel privado para seguimiento de reservas",
+      "Contacto y atención de consultas por WhatsApp"
+    ],
+    "systems": [
+      "Lógica de reservas desarrollada en PHP",
+      "Integración con WordPress",
+      "Seguimiento desde el panel",
+      "Capa de contacto con chatbot y WhatsApp"
+    ]
+  },
+  "BH-004": {
+    "industry": "Agencia / Servicios digitales",
+    "type": "Sitio web + matriz de sistemas internos",
+    "summary": "Sitio de agencia con secciones dinámicas y un plugin WordPress para asistencia, vacaciones, cotizaciones y herramientas internas con acceso privado.",
+    "built": [
+      "Sitio informativo con secciones dinámicas",
+      "Control de asistencia de colaboradores",
+      "Seguimiento de vacaciones",
+      "Cotizaciones con acceso autenticado"
+    ],
+    "systems": [
+      "Plugin matriz para WordPress",
+      "Accesos desarrollados en PHP",
+      "Paneles internos",
+      "Componentes front-end dinámicos"
+    ],
+    "association": "En colaboración con Niuvort Solutions"
+  },
+  "BH-005": {
+    "industry": "Academia / Educación",
+    "type": "Sitio de academia + gestión académica",
+    "summary": "Sitio público y matrícula conectados con la operación académica. La experiencia para estudiantes continúa en desarrollo.",
+    "built": [
+      "Páginas públicas y formulario de matrícula",
+      "Gestión de matrículas, grupos y expedientes",
+      "Planificación académica, tareas y materiales",
+      "Bases del portal de estudiantes con acceso por roles"
+    ],
+    "systems": [
+      "Módulos académicos propios en WordPress y PHP",
+      "Permisos separados para personal y estudiantes",
+      "Calendario, avisos y recursos académicos",
+      "Seguimiento de matrículas y cursos"
+    ]
+  },
+  "BH-006": {
+    "industry": "Agencia de viajes",
+    "type": "Sitio multipágina + CRM",
+    "summary": "Sitio de viajes basado en el manual de marca, con información de paquetes, mensajes de WhatsApp por paquete e integración CRM.",
+    "built": [
+      "Sitio multipágina acorde con el manual de marca",
+      "Páginas de paquetes con información para el cliente",
+      "Mensajes de WhatsApp específicos por paquete",
+      "Integración CRM para gestionar consultas"
+    ],
+    "systems": [
+      "Contacto contextual por WhatsApp",
+      "Integración CRM",
+      "Arquitectura de contenido de paquetes",
+      "Desarrollo front-end adaptable"
+    ]
+  },
+  "BH-007": {
+    "industry": "Noticias / Medio local",
+    "type": "Sitio editorial + sistema de publicación",
+    "summary": "Medio local con portada WordPress propia, secciones paginadas y artículos diseñados para publicar con frecuencia y facilitar la lectura.",
+    "built": [
+      "Portada editorial con cabecera y últimas noticias",
+      "Categorías con paginación y barras editoriales",
+      "Artículos con metadatos y noticias relacionadas",
+      "Publicación con varios autores"
+    ],
+    "systems": [
+      "Matriz de plantillas editoriales para WordPress",
+      "Secciones dinámicas según categorías",
+      "Artículos adaptables y opciones para compartir",
+      "Rutas configurables para plantillas editoriales"
+    ]
+  },
+  "BH-008": {
+    "industry": "Policarbonato / Materiales",
+    "type": "Sitio informativo + pedidos por WhatsApp",
+    "summary": "Sitio y catálogo de policarbonato con productos configurables a medida y resúmenes de pedido por WhatsApp, sin pago en línea.",
+    "built": [
+      "Sitio corporativo informativo",
+      "Venta por catálogo sin pasarela de pagos",
+      "Productos variables con medidas exactas",
+      "Resumen del pedido por WhatsApp"
+    ],
+    "systems": [
+      "Configuración de productos variables",
+      "Resumen de pedidos por WhatsApp",
+      "Integración CRM",
+      "Arquitectura del catálogo"
+    ]
+  },
+  "BH-009": {
+    "industry": "Calentadores de agua",
+    "type": "Sitio multipágina + tienda con pagos",
+    "summary": "Sitio informativo y tienda de calentadores de agua, con compra directa e integración de pasarela de pagos.",
+    "built": [
+      "Sitio informativo multipágina",
+      "Portal de compra de productos",
+      "Proceso de pago con pasarela",
+      "Información de producto y recorrido de compra"
+    ],
+    "systems": [
+      "Proceso de compra WooCommerce",
+      "Integración de pasarela de pagos",
+      "Catálogo de productos",
+      "Compra adaptable a distintas pantallas"
+    ]
+  },
+  "BH-010": {
+    "industry": "Equipamiento del hogar",
+    "type": "Rediseño propio + catálogo",
+    "summary": "Rediseño basado en un prototipo de la sede japonesa, con presentación de productos en catálogo y fidelidad a la marca.",
+    "built": [
+      "Rediseño a partir del prototipo recibido",
+      "Estructura del sitio informativo",
+      "Presentación del catálogo de productos",
+      "Desarrollo front-end acorde con la marca"
+    ],
+    "systems": [
+      "Front-end propio sobre WordPress",
+      "Estructura de catálogo",
+      "Adaptación del prototipo de marca",
+      "Rediseño adaptable"
+    ]
+  },
+  "BH-011": {
+    "industry": "Suministros tácticos y médicos",
+    "type": "Sitio multipágina + catálogo",
+    "summary": "Sitio informativo y catálogo de suministros tácticos y médicos, construido a partir de la identidad de marca.",
+    "built": [
+      "Sitio multipágina basado en la marca",
+      "Catálogo de productos sin compra en línea",
+      "Contenido organizado para el sector",
+      "Presentación corporativa adaptable"
+    ],
+    "systems": [
+      "Arquitectura del catálogo",
+      "Gestión de contenido con WordPress",
+      "Implementación de identidad de marca",
+      "Navegación orientada a consultas"
+    ]
+  },
+  "BH-013": {
+    "industry": "Cafetería / Alimentación",
+    "type": "Sitio de marca + menú",
+    "summary": "Sitio para una cafetería de estilo casero, con menú general y una presentación cálida basada en su identidad.",
+    "built": [
+      "Sitio de cafetería acorde con su marca",
+      "Presentación del menú general",
+      "Dirección visual basada en la identidad",
+      "Experiencia informativa adaptable"
+    ],
+    "systems": [
+      "Estructura de contenido WordPress",
+      "Organización del menú",
+      "Implementación del diseño de marca",
+      "Presentación pensada para móvil"
+    ]
+  },
+  "BH-014": {
+    "industry": "Fotocabinas / Eventos",
+    "type": "Sitio informativo",
+    "summary": "Sitio de fotocabinas, eventos y servicios glambot, conectado con la identidad del ecosistema Niuvort.",
+    "built": [
+      "Página de presentación de servicios",
+      "Información de servicios para eventos",
+      "Contenido de fotocabinas y glambot",
+      "Recorrido para solicitar información"
+    ],
+    "systems": [
+      "Desarrollo front-end de la página",
+      "Coherencia con el ecosistema de marca",
+      "Secciones de servicios adaptables",
+      "Contacto por WhatsApp"
+    ],
+    "association": "En colaboración con Niuvort Solutions"
+  },
+  "BH-015": {
+    "industry": "Tienda en línea",
+    "type": "Tienda + pedidos por WhatsApp",
+    "summary": "Tienda con una página de presentación y pedidos directos por WhatsApp, en lugar de un proceso de pago tradicional.",
+    "built": [
+      "Página de presentación de la tienda",
+      "Recorrido de selección de productos",
+      "Pedidos directos por WhatsApp",
+      "Experiencia de venta centrada en móvil"
+    ],
+    "systems": [
+      "Flujo comercial por WhatsApp",
+      "Presentación de productos",
+      "Tienda adaptable",
+      "Implementación dentro del ecosistema Niuvort"
+    ],
+    "association": "En colaboración con Niuvort Solutions"
+  },
+  "BH-016": {
+    "industry": "Servicios web",
+    "type": "Página de venta de sitios en cuotas",
+    "summary": "Página de una oferta de sitios web mediante planes de pago, con pedidos por WhatsApp y presentación clara de los paquetes.",
+    "built": [
+      "Página centrada en la oferta",
+      "Presentación de paquetes de sitios web",
+      "Solicitudes por WhatsApp",
+      "Recorrido de venta para planes en cuotas"
+    ],
+    "systems": [
+      "Flujo de consulta de la oferta",
+      "Contacto comercial por WhatsApp",
+      "Estructura de paquetes",
+      "Implementación dentro del ecosistema Niuvort"
+    ],
+    "association": "En colaboración con Niuvort Solutions"
+  },
+  "BH-017": {
+    "industry": "Viajes / Turismo",
+    "type": "Sitio propio + catálogo de destinos",
+    "summary": "Sitio de tours en México con catálogo filtrable, galerías y consultas por WhatsApp que identifican el tour elegido.",
+    "built": [
+      "Rediseño de inicio, información y destinos",
+      "Catálogo filtrable y páginas de cada tour",
+      "Galerías de destinos con imágenes completas",
+      "Consultas con el tour seleccionado"
+    ],
+    "systems": [
+      "Plantillas PHP mediante shortcodes de WordPress",
+      "Galerías adaptables con carga progresiva",
+      "Contenido de destinos sin constructor visual",
+      "Consultas de tours sin pago de reservas en línea"
+    ]
+  },
+  "BH-018": {
+    "industry": "Información municipal",
+    "type": "Plataforma WordPress + búsqueda en PDF",
+    "summary": "Plataforma propia con búsqueda basada en documentos PDF de cada cantón, plugins WordPress y datos gestionados localmente.",
+    "built": [
+      "Sitio y sistema desarrollados desde cero",
+      "Búsqueda basada en documentos PDF cantonales",
+      "Matriz de plugins propios para WordPress",
+      "Almacenamiento local de datos de la plataforma"
+    ],
+    "systems": [
+      "Búsqueda sobre documentos PDF por cantón",
+      "Arquitectura propia de plugins WordPress",
+      "Datos almacenados y gestionados localmente",
+      "Gestión de datos sin dependencias de terceros"
+    ],
+    "association": "Colaboración con agencia"
+  },
+  "BH-019": {
+    "industry": "Servicios en campo",
+    "type": "Aplicación local + reportes PDF",
+    "summary": "Software local para crear reportes de servicio numerados, consultar su historial y exportar PDF con marca, sin suscripción a una nube.",
+    "built": [
+      "Espacio de reportes con historial local y búsqueda",
+      "Plantillas reutilizables para visitas de servicio",
+      "Identidad de empresa e interfaz bilingüe",
+      "Exportación de reportes PDF numerados"
+    ],
+    "systems": [
+      "Aplicación Python con almacenamiento SQLite",
+      "Creación y exportación local de reportes",
+      "Plantillas y marca configurables",
+      "Edición Community pública con reportes de ejemplo"
+    ],
+    "association": "Producto de Blackhole Systems"
+  },
+  "BH-020": {
+    "industry": "Eventos / Pantallas interactivas",
+    "type": "Aplicación Windows + cámara",
+    "summary": "Aplicación Windows que detecta con la cámara cuando alguien se acerca, reproduce un video de bienvenida y vuelve a la galería del evento.",
+    "built": [
+      "Selección de cámara y pantalla para el operador",
+      "Video a pantalla completa al detectar presencia",
+      "Galería con reanudación automática",
+      "Controles de tiempo y orientación"
+    ],
+    "systems": [
+      "Detección de presencia mediante cámara",
+      "Reproducción en la pantalla elegida",
+      "Sincronización opcional con un evento público FotoShare",
+      "Galería local cuando no hay conexión"
+    ]
+  },
+  "BH-021": {
+    "industry": "Repuestos / Comercio",
+    "type": "Catálogo de repuestos + portal comercial",
+    "summary": "Catálogo con búsqueda de compatibilidad por vehículo, portal para comercios y talleres y herramientas para el equipo de Enduro.",
+    "built": [
+      "Catálogo público de repuestos y accesorios",
+      "Compatibilidad por tipo, año, marca y modelo",
+      "Portal y solicitudes de cuentas comerciales",
+      "Administración de catálogo, usuarios y operaciones"
+    ],
+    "systems": [
+      "Matriz WordPress conectada con WooCommerce",
+      "Consulta de compatibilidad de vehículos y productos",
+      "Aprobación de cuentas de talleres y comercios",
+      "Pedidos especiales y documentos comerciales imprimibles"
+    ],
+    "association": "Colaboración con agencia"
+  },
+  "BH-022": {
+    "industry": "Asistencia de viaje",
+    "type": "Comparador de cotizaciones + portal",
+    "summary": "Plataforma de asistencia de viaje para clientes y agencias, con comparación de planes, historial y documentos comerciales.",
+    "built": [
+      "Cotización según región, fechas y edades",
+      "Comparación de planes de asistencia",
+      "Espacio comercial para agencias y cotizaciones",
+      "PDF de cotizaciones e historial de documentos"
+    ],
+    "systems": [
+      "Planes, tarifas y reglas configurables",
+      "Acceso y seguimiento por agencia",
+      "Cotizaciones con sus precios y coberturas originales",
+      "Entorno demo con tarifas de ejemplo y sin pagos reales"
+    ]
+  },
+  "BH-023": {
+    "industry": "Comunidad / Citas",
+    "type": "Plataforma de miembros + moderación",
+    "summary": "Plataforma independiente de citas con cuentas, perfiles, coincidencias mutuas, chat privado y herramientas de moderación.",
+    "built": [
+      "Página pública y registro con verificación por correo",
+      "Perfiles y descubrimiento según preferencias",
+      "Coincidencias mutuas y conversaciones privadas",
+      "Panel para perfiles, miembros y reportes"
+    ],
+    "systems": [
+      "Plugin WordPress con accesos separados para miembros y personal",
+      "Visibilidad de perfiles, bloqueo y reportes",
+      "Revisión de perfiles y reportes en moderación",
+      "Ajustes de cuenta y recuperación de acceso"
+    ]
+  },
+  "BH-024": {
+    "industry": "Videojuegos / Herramientas",
+    "type": "Biblioteca de juegos + diario de progreso",
+    "summary": "Registro de partidas y diario de juegos para organizar recorridos, completar listas y comparar avances con amistades aceptadas.",
+    "built": [
+      "Biblioteca con progreso de cada partida",
+      "Listas de objetivos con búsqueda y filtros",
+      "Notas personales y diario de progreso",
+      "Comparación de avances entre amistades"
+    ],
+    "systems": [
+      "Progreso independiente por partida",
+      "Continuidad entre dispositivos mediante cuenta",
+      "Controles para compartir con amistades aceptadas",
+      "Respaldo e importación de progreso"
+    ],
+    "association": "Blackhole Lab"
+  },
+  "BH-025": {
+    "industry": "Videojuegos / Arte interactivo",
+    "type": "Mundo Canvas 2D + personaje autónomo",
+    "summary": "Mundo pixel art pensado para móvil, donde un personaje autónomo explora un cementerio en el bosque mientras cambian la luz y el entorno.",
+    "built": [
+      "Mundo Canvas 2D con escenarios pixel art",
+      "Comportamiento autónomo y actividad ambiental",
+      "Ciclo de día y noche con luz cambiante",
+      "Pantalla adaptable y guardado local de progreso"
+    ],
+    "systems": [
+      "Simulación JavaScript y renderizado Canvas 2D",
+      "Arte por capas y actualización del entorno",
+      "Persistencia local sin cuenta alojada",
+      "Vistas propias del día y la noche"
+    ],
+    "association": "Blackhole Lab"
+  }
+}

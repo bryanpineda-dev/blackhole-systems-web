@@ -118,7 +118,7 @@
             header.classList.remove('menu-open');
             document.body.classList.remove('nav-open');
             toggle.setAttribute('aria-expanded', 'false');
-            toggle.setAttribute('aria-label', 'Open navigation menu');
+            toggle.setAttribute('aria-label', BH.I18n?.translate('header.open', 'Open navigation menu') || 'Open navigation menu');
             mobileMenu.setAttribute('aria-hidden', 'true');
             mobileMenu.inert = true;
             inertSiblings.forEach((element) => { element.inert = false; });
@@ -134,7 +134,7 @@
             header.classList.add('menu-open');
             document.body.classList.add('nav-open');
             toggle.setAttribute('aria-expanded', 'true');
-            toggle.setAttribute('aria-label', 'Close navigation menu');
+            toggle.setAttribute('aria-label', BH.I18n?.translate('header.close', 'Close navigation menu') || 'Close navigation menu');
             mobileMenu.setAttribute('aria-hidden', 'false');
             mobileMenu.inert = false;
             isolateBackground();

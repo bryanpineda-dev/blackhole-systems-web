@@ -49,7 +49,8 @@ for (const [width, height] of [[320, 568], [390, 844], [768, 1024], [844, 390], 
                 assert.ok(state.preview.top >= state.builder.bottom);
                 assert.ok(state.advanced.top >= state.preview.bottom);
                 assert.ok(state.preview.top - state.builder.bottom <= 33);
-                if (height >= 568) assert.ok(state.url.bottom <= height + 100, `URL reachable without a marketing-sized hero: ${state.url.bottom}`);
+                const languageRow = width <= 600 ? 56 : 0;
+                if (height >= 568) assert.ok(state.url.bottom <= height + 100 + languageRow, `URL reachable with the reserved language row: ${state.url.bottom}`);
             } else assert.ok(state.advanced.top - state.builder.bottom <= 33);
             if (process.env.BLACKHOLE_QA_DIR && [390, 1440].includes(width)) {
                 await screenshot(page, path.join(process.env.BLACKHOLE_QA_DIR, `qr-flow-${width}.png`));

@@ -6,6 +6,9 @@
     'use strict';
 
     const Forms = BH.Forms = BH.Forms || {};
+    const t = (key, fallback, values) => BH.I18n?.translate(key, fallback, values) ?? fallback;
+    const asset = value => BH.I18n?.assetUrl(value) || value;
+    const buttonContent = (icon, label, spin = false) => `<i class="${icon}${spin ? ' ri-spin' : ''} bh-icon"><svg class="bh-icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="${asset('assets/icons/icons.svg?v=1.0.10')}#${icon}"></use></svg></i> ${label}`;
 
     Forms.initQuoteForm = function initQuoteForm() {
         const submitBtn = document.getElementById('formSubmitBtn');
@@ -70,16 +73,16 @@
                 const label = field.labels?.[0]?.textContent.trim() || field.name;
                 const maxLength = Number(field.dataset.maxlength || field.maxLength);
                 if (field.required && !field.value.trim()) {
-                    field.setCustomValidity(`Please complete ${label.toLowerCase()}.`);
+                    field.setCustomValidity(t('quote.required', `Please complete ${label.toLowerCase()}.`, { field: label.toLowerCase() }));
                 } else if (maxLength > 0 && field.value.trim().length > maxLength) {
-                    field.setCustomValidity(`${label} must be ${maxLength} characters or fewer.`);
+                    field.setCustomValidity(t('quote.length', `${label} must be ${maxLength} characters or fewer.`, { field: label, max: maxLength }));
                 }
             });
 
             const firstName = form.elements.namedItem('firstName');
             const lastName = form.elements.namedItem('lastName');
             if (firstName && lastName && `${firstName.value.trim()} ${lastName.value.trim()}`.trim().length > 160) {
-                lastName.setCustomValidity('Your full name must be 160 characters or fewer.');
+                lastName.setCustomValidity(t('quote.nameLength', 'Your full name must be 160 characters or fewer.'));
             }
             return form.checkValidity();
         };
@@ -115,13 +118,13 @@
             clearResetTimer();
 
             if (!endpoint) {
-                setStatus('This form is currently unavailable. Please contact me on WhatsApp.', 'error');
-                setSubmitState('<i class="ri-error-warning-line bh-icon"><svg class="bh-icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg?v=1.0.10#ri-error-warning-line"></use></svg></i> UNAVAILABLE', 'error');
+                setStatus(t('quote.unavailable', 'This form is currently unavailable. Please contact me on WhatsApp.'), 'error');
+                setSubmitState(buttonContent('ri-error-warning-line', t('quote.unavailableButton', 'UNAVAILABLE')), 'error');
                 return;
             }
 
-            setSubmitState('<i class="ri-loader-4-line ri-spin bh-icon"><svg class="bh-icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg?v=1.0.10#ri-loader-4-line"></use></svg></i> SENDING...', 'loading');
-            setStatus('Sending your project details...', 'loading');
+            setSubmitState(buttonContent('ri-loader-4-line', t('quote.sendingButton', 'SENDING...'), true), 'loading');
+            setStatus(t('quote.sending', 'Sending your project details...'), 'loading');
             setSubmitLocked(true);
             isSubmitting = true;
             let timeoutId = 0;
@@ -145,16 +148,18 @@
                 const data = body && typeof body === 'object' ? body : {};
 
                 if (didTimeout || !response.ok || data.ok !== true) {
-                    throw new Error(data.message || 'Your request could not be sent. Your details were kept; please try again or contact me on WhatsApp.');
+                    const fallback = 'Your request could not be sent. Your details were kept; please try again or contact me on WhatsApp.';
+                    const key = response.status === 429 ? 'quote.rateLimited' : response.status === 422 ? 'quote.invalid' : 'quote.failed';
+                    throw new Error(BH.I18n?.locale() === 'es' ? t(key, fallback) : data.message || fallback);
                 }
 
-                setSubmitState('<i class="ri-check-double-line bh-icon"><svg class="bh-icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg?v=1.0.10#ri-check-double-line"></use></svg></i> REQUEST RECEIVED', 'success');
+                setSubmitState(buttonContent('ri-check-double-line', t('quote.receivedButton', 'REQUEST RECEIVED')), 'success');
                 const currentValues = Array.from(new FormData(form).entries());
                 const hasNewEdits = currentValues.length !== submittedValues.length || currentValues.some(([key, value], index) =>
                     key !== submittedValues[index]?.[0] || value !== submittedValues[index]?.[1]);
                 setStatus(hasNewEdits
-                    ? 'Your submitted details were received. Newer edits were kept here and were not included in that request.'
-                    : data.message || 'Your request was received. I will review your project details and get in touch.', 'success');
+                    ? t('quote.newEdits', 'Your submitted details were received. Newer edits were kept here and were not included in that request.')
+                    : (BH.I18n?.locale() === 'es' ? t('quote.received', 'Your request was received. I will review your project details and get in touch.') : data.message || 'Your request was received. I will review your project details and get in touch.'), 'success');
                 if (!hasNewEdits) form.reset();
 
                 resetTimer = window.setTimeout(() => {
@@ -163,10 +168,10 @@
                     resetTimer = 0;
                 }, 4200);
             } catch (error) {
-                setSubmitState('<i class="ri-error-warning-line bh-icon"><svg class="bh-icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg?v=1.0.10#ri-error-warning-line"></use></svg></i> TRY AGAIN', 'error');
+                setSubmitState(buttonContent('ri-error-warning-line', t('quote.retryButton', 'TRY AGAIN')), 'error');
                 setStatus(didTimeout
-                    ? 'The server did not respond in time. Your details were kept. Please retry or contact me on WhatsApp.'
-                    : error.message || 'Something went wrong. Please try again or use WhatsApp.', 'error');
+                    ? t('quote.timeout', 'The server did not respond in time. Your details were kept. Please retry or contact me on WhatsApp.')
+                    : (BH.I18n?.locale() === 'es' && error instanceof TypeError ? t('quote.failed', 'Something went wrong. Please try again or use WhatsApp.') : error.message || t('quote.error', 'Something went wrong. Please try again or use WhatsApp.')), 'error');
 
                 resetTimer = window.setTimeout(() => {
                     setSubmitState(originalContent);

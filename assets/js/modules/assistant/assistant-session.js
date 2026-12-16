@@ -5,7 +5,7 @@
 
     Assistant.createSession = function createSession(limits) {
         const empty = language => ({ language, serviceId: null, project: null, pending: [], pendingProjects: [], details: [], intents: [], turns: 0 });
-        let current = empty('en');
+        let current = empty(BH.I18n?.locale() || 'en');
 
         function prepare(message, analysis) {
             const language = analysis.language || current.language;

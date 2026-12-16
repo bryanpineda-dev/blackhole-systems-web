@@ -74,12 +74,13 @@ test('preview candidates meet byte and quality gates while masters remain the mo
 });
 
 test('HTML candidates and preloads resolve with matching logo selection and corrected hero metadata', () => {
-    for (const file of ['index.html', 'tools/blackhole-qr/index.html']) {
+    const data = load(['assets/js/modules/projects-data.js', 'assets/js/modules/projects-media.js']);
+    for (const file of ['index.html', 'es/index.html', 'tools/blackhole-qr/index.html', 'es/herramientas/generador-qr/index.html']) {
         const html = read(file).toString('utf8');
         const tags = [...html.matchAll(/<(?:link|img)\b[^>]*\b(?:srcset|imagesrcset)="([^"]+)"[^>]*>/g)];
         assert.ok(tags.length >= 2);
-        const selections = tags.map(match => ({ sources: match[1], sizes: match[0].match(/\b(?:sizes|imagesizes)="([^"]+)"/)[1] }));
-        selections.forEach(selection => assert.equal(selection.sizes, '280px'));
+        const selections = tags.map(match => ({ sources: match[1], sizes: match[0].match(/\b(?:sizes|imagesizes)="([^"]+)"/)[1], project: match[0].includes('project-preview-image') }));
+        selections.forEach(selection => assert.equal(selection.sizes, selection.project ? data.previewMedia.cardSizes : '280px'));
         for (const selection of selections) for (const candidate of selection.sources.split(',')) {
             const [src, width] = candidate.trim().split(/\s+/);
             const url = new URL(src, `https://blackhole.test/${file}`), relative = url.pathname.slice(1);

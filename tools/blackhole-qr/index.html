@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
+<html lang="en"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Blackhole QR Studio generates free static QR codes in your browser for URLs, text, WhatsApp, and WiFi. No expiration, no account, no watermark.">
@@ -34,8 +33,8 @@
     <link rel="stylesheet" href="../../assets/css/shared.css?v=1.0.23">
     <link rel="stylesheet" href="../../assets/css/responsive-shared.css?v=1.0.13">
     <link rel="stylesheet" href="../../assets/css/tools/qr-studio.css?v=1.0.23">
-</head>
-<body class="tool-page qr-tool-page is-loading" data-page-boot="loader cursor reveal stars" data-page-assets="../../assets">
+<link rel="alternate" hreflang="en" href="https://blackholesys.com/tools/blackhole-qr/"><link rel="alternate" hreflang="es" href="https://blackholesys.com/es/herramientas/generador-qr/"><link rel="alternate" hreflang="x-default" href="https://blackholesys.com/tools/blackhole-qr/"><link rel="stylesheet" href="/assets/css/locale.css?v=1.1.0" data-locale-style=""></head>
+<body class="tool-page qr-tool-page is-loading" data-page-boot="loader cursor reveal stars text-reflow locale" data-page-assets="/assets">
     <div class="page-loader" id="page-loader" role="status" aria-live="polite" aria-label="Initializing Blackhole Systems"></div>
 
     <header class="qr-tool-header">
@@ -43,7 +42,7 @@
             <img src="../../assets/images/logo_bhws_w.png" srcset="../../assets/images/generated/logo-625.png 625w, ../../assets/images/generated/logo-1250.png 1250w, ../../assets/images/logo_bhws_w.png 2500w" sizes="280px" alt="Blackhole Systems" width="2500" height="464" decoding="async">
         </a>
 
-        <nav class="qr-tool-nav" aria-label="QR Studio service action">
+        <nav class="qr-tool-nav" aria-label="QR Studio service action"><nav class="locale-switch" aria-label="Language"><a href="/tools/blackhole-qr/" hreflang="en" lang="en" title="English" aria-current="page">EN</a><a href="/es/herramientas/generador-qr/" hreflang="es" lang="es" title="Español">ES</a></nav>
             <div class="container-btn qr-tool-nav-action">
                 <div class="btn-glass">
                     <a href="../../#contact">
@@ -59,7 +58,7 @@
         <section class="qr-hero" aria-labelledby="qr-title">
             <div class="qr-hero-media" aria-hidden="true"></div>
             <div class="qr-hero-vignette" aria-hidden="true"></div>
-            <div class="star-field qr-hero-stars" data-star-field data-star-count="72" data-star-viewport="true" aria-hidden="true"></div>
+            <div class="star-field qr-hero-stars" data-star-field="" data-star-count="72" data-star-viewport="true" aria-hidden="true"></div>
 
             <div class="qr-hero-content">
                 <h1 id="qr-title" class="section-heading qr-hero-title">Blackhole QR Studio</h1>
@@ -88,7 +87,7 @@
         <section class="qr-system" aria-labelledby="qr-system-title">
             <h2 id="qr-system-title" class="sr-only">QR generator</h2>
 
-            <form class="qr-workspace" data-qr-form aria-label="QR generator workspace">
+            <form class="qr-workspace" data-qr-form="" aria-label="QR generator workspace">
                 <div class="qr-panel qr-builder">
                     <div class="qr-panel-heading">
                         <div>
@@ -125,50 +124,50 @@
                         <div class="qr-mode-panel is-active" data-qr-panel="url">
                             <label class="qr-field">
                                 <span>Destination URL</span>
-                                <input type="url" data-qr-url value="https://blackholesys.com" placeholder="https://blackholesys.com">
+                                <input type="url" data-qr-url="" value="https://blackholesys.com" placeholder="https://blackholesys.com">
                             </label>
                         </div>
 
-                        <div class="qr-mode-panel" data-qr-panel="text" hidden>
+                        <div class="qr-mode-panel" data-qr-panel="text" hidden="">
                             <label class="qr-field">
                                 <span>Text content</span>
-                                <textarea data-qr-text rows="5" placeholder="Write the exact text the QR should contain..."></textarea>
+                                <textarea data-qr-text="" rows="5" placeholder="Write the exact text the QR should contain..."></textarea>
                             </label>
                         </div>
 
-                        <div class="qr-mode-panel" data-qr-panel="whatsapp" hidden>
+                        <div class="qr-mode-panel" data-qr-panel="whatsapp" hidden="">
                             <div class="qr-field-grid">
                                 <label class="qr-field">
                                     <span>WhatsApp number</span>
-                                    <input type="tel" data-qr-whatsapp-phone value="+50670827504" placeholder="+50670827504">
+                                    <input type="tel" data-qr-whatsapp-phone="" value="+50670827504" placeholder="+50670827504">
                                 </label>
                                 <label class="qr-field">
                                     <span>Prefilled message</span>
-                                    <input type="text" data-qr-whatsapp-message value="Hi, I want to talk about a project." placeholder="Optional message">
+                                    <input type="text" data-qr-whatsapp-message="" value="Hi, I want to talk about a project." placeholder="Optional message">
                                 </label>
                             </div>
                         </div>
 
-                        <div class="qr-mode-panel" data-qr-panel="wifi" hidden>
+                        <div class="qr-mode-panel" data-qr-panel="wifi" hidden="">
                             <div class="qr-field-grid">
                                 <label class="qr-field">
                                     <span>Network name</span>
-                                    <input type="text" data-qr-wifi-ssid placeholder="Business WiFi">
+                                    <input type="text" data-qr-wifi-ssid="" placeholder="Business WiFi">
                                 </label>
                                 <label class="qr-field">
                                     <span>Password</span>
-                                    <input type="text" data-qr-wifi-password placeholder="WiFi password">
+                                    <input type="text" data-qr-wifi-password="" placeholder="WiFi password">
                                 </label>
                                 <label class="qr-field">
                                     <span>Security</span>
-                                    <select data-qr-wifi-security>
+                                    <select data-qr-wifi-security="">
                                         <option value="WPA">WPA/WPA2</option>
                                         <option value="WEP">WEP</option>
                                         <option value="nopass">No password</option>
                                     </select>
                                 </label>
                                 <label class="qr-check-field">
-                                    <input type="checkbox" data-qr-wifi-hidden>
+                                    <input type="checkbox" data-qr-wifi-hidden="">
                                     <span>Hidden network</span>
                                 </label>
                             </div>
@@ -187,19 +186,19 @@
                     </div>
 
                     <div class="qr-preview-frame">
-                        <div class="qr-preview-surface" data-qr-preview aria-label="Generated QR preview"></div>
+                        <div class="qr-preview-surface" data-qr-preview="" aria-label="Generated QR preview"></div>
                     </div>
 
-                    <p class="qr-status bh-form-status" data-qr-status>Ready. Static QR generated locally.</p>
+                    <p class="qr-status bh-form-status" data-qr-status="">Ready. Static QR generated locally.</p>
 
                     <div class="qr-output-meta">
                         <div>
                             <span>Type</span>
-                            <strong data-qr-meta-type>URL</strong>
+                            <strong data-qr-meta-type="">URL</strong>
                         </div>
                         <div>
                             <span>Payload</span>
-                            <strong data-qr-meta-length>0 chars</strong>
+                            <strong data-qr-meta-length="">0 chars</strong>
                         </div>
                         <div>
                             <span>Privacy</span>
@@ -233,19 +232,19 @@
                             <div class="qr-options-grid">
                                 <label class="qr-field qr-color-field">
                                     <span>QR color</span>
-                                    <input type="color" data-qr-color value="#0062ff" aria-label="QR color">
+                                    <input type="color" data-qr-color="" value="#0062ff" aria-label="QR color">
                                 </label>
                                 <label class="qr-field qr-color-field">
                                     <span>Background</span>
-                                    <input type="color" data-qr-background value="#ffffff" aria-label="QR background color">
+                                    <input type="color" data-qr-background="" value="#ffffff" aria-label="QR background color">
                                 </label>
                                 <label class="qr-field">
-                                    <span>Size <strong data-qr-size-value>320px</strong></span>
-                                    <input type="range" data-qr-size min="180" max="520" step="20" value="320">
+                                    <span>Size <strong data-qr-size-value="">320px</strong></span>
+                                    <input type="range" data-qr-size="" min="180" max="520" step="20" value="320">
                                 </label>
                                 <label class="qr-field">
-                                    <span>Margin <strong data-qr-margin-value>12</strong></span>
-                                    <input type="range" data-qr-margin min="0" max="28" step="2" value="12">
+                                    <span>Margin <strong data-qr-margin-value="">12</strong></span>
+                                    <input type="range" data-qr-margin="" min="0" max="28" step="2" value="12">
                                 </label>
                             </div>
                             <div class="qr-preset-strip" aria-label="QR visual presets">
@@ -258,17 +257,17 @@
                             <span class="qr-builder-block-label">Logo &amp; scan safety</span>
                             <div class="qr-logo-upload">
                                 <label class="qr-file-control">
-                                    <input type="file" data-qr-logo accept="image/png,image/jpeg,image/svg+xml,image/webp">
+                                    <input type="file" data-qr-logo="" accept="image/png,image/jpeg,image/svg+xml,image/webp">
                                     <span>
                                         <i class="ri-image-add-line bh-icon" aria-hidden="true"><svg class="bh-icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/icons.svg?v=1.0.10#ri-image-add-line"></use></svg></i>
                                         Add center logo
                                     </span>
                                 </label>
-                                <button class="qr-inline-button" type="button" data-qr-remove-logo disabled>
+                                <button class="qr-inline-button" type="button" data-qr-remove-logo="" disabled="">
                                     <i class="ri-close-line bh-icon" aria-hidden="true"><svg class="bh-icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/icons.svg?v=1.0.10#ri-close-line"></use></svg></i>
                                     Remove
                                 </button>
-                                <small data-qr-logo-name>No logo selected</small>
+                                <small data-qr-logo-name="">No logo selected</small>
                             </div>
                         </div>
                     </div>
@@ -368,70 +367,79 @@
         <span>Free static QR generator // 2026</span>
     </footer>
 
-    <script src="../../assets/vendor/qr-code-styling.min.js"></script>
-    <script src="../../assets/js/modules/loader.js?v=1.0.23" defer></script>
-    <script src="../../assets/js/modules/cursor.js" defer></script>
-    <script src="../../assets/js/modules/effects/visibility-gate.js?v=1.0.14" defer></script>
-    <script src="../../assets/js/modules/effects/star-field.js?v=1.0.14" defer></script>
-    <script src="../../assets/js/modules/reveal.js" defer></script>
-    <script src="../../assets/js/modules/reveal-qr.js?v=1.0.23" defer></script>
-    <script src="../../assets/js/modules/page-boot.js" defer></script>
-    <script src="../../assets/js/tools/qr-studio.js?v=1.0.17" defer></script>
-    <script type="application/ld+json">
+    <script src="/assets/js/locales/es.js?v=1.1.0" defer="" data-locale-script=""></script><script src="/assets/js/modules/i18n.js?v=1.1.0" defer="" data-locale-script=""></script><script src="/assets/js/modules/text-reflow.js?v=1.1.0" defer="" data-locale-script=""></script><script src="../../assets/vendor/qr-code-styling.min.js"></script>
+    <script src="../../assets/js/modules/loader.js?v=1.0.23" defer=""></script>
+    <script src="../../assets/js/modules/cursor.js" defer=""></script>
+    <script src="../../assets/js/modules/effects/visibility-gate.js?v=1.0.14" defer=""></script>
+    <script src="../../assets/js/modules/effects/star-field.js?v=1.0.14" defer=""></script>
+    <script src="../../assets/js/modules/reveal.js" defer=""></script>
+    <script src="../../assets/js/modules/reveal-qr.js?v=1.0.23" defer=""></script>
+    <script src="../../assets/js/modules/page-boot.js?v=1.1.0" defer=""></script>
+    <script src="../../assets/js/tools/qr-studio.js?v=1.1.0" defer=""></script>
+    <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Blackhole QR Studio",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+    },
+    "description": "Free static QR code generator for URLs, text, WhatsApp, and WiFi. Generated locally in the browser without account, expiration, or watermark.",
+    "url": "https://blackholesys.com/tools/blackhole-qr/"
+}</script>
+    <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
         {
-            "@context": "https://schema.org",
-            "@type": "SoftwareApplication",
-            "name": "Blackhole QR Studio",
-            "applicationCategory": "UtilitiesApplication",
-            "operatingSystem": "Any",
-            "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "USD"
-            },
-            "description": "Free static QR code generator for URLs, text, WhatsApp, and WiFi. Generated locally in the browser without account, expiration, or watermark.",
-            "url": "https://blackholesys.com/tools/blackhole-qr/"
-        }
-    </script>
-    <script type="application/ld+json">
+            "@type": "Question",
+            "name": "Do these QR codes expire?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Static QR codes do not expire by themselves. If the QR points to a URL, it keeps working while that URL exists and remains reachable."
+            }
+        },
         {
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            "mainEntity": [
-                {
-                    "@type": "Question",
-                    "name": "Do these QR codes expire?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "No. Static QR codes do not expire by themselves. If the QR points to a URL, it keeps working while that URL exists and remains reachable."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Do you store my QR content?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "No. The QR is generated locally in your browser. Your text, links, WiFi data, WhatsApp message, and logo are not sent to Blackhole Systems servers."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "What is the difference between static and dynamic QR?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Static QR codes cannot be edited after download. Dynamic QR codes use a redirect link so the destination can change later and scan stats can be tracked."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Can I use this for a business?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Yes. You can download a production-ready PNG or SVG and use it in menus, packaging, posters, business cards, signage, or internal workflows."
-                    }
-                }
-            ]
+            "@type": "Question",
+            "name": "Do you store my QR content?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. The QR is generated locally in your browser. Your text, links, WiFi data, WhatsApp message, and logo are not sent to Blackhole Systems servers."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "What is the difference between static and dynamic QR?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Static QR codes cannot be edited after download. Dynamic QR codes use a redirect link so the destination can change later and scan stats can be tracked."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Can I use this for a business?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. You can download a production-ready PNG or SVG and use it in menus, packaging, posters, business cards, signage, or internal workflows."
+            }
         }
-    </script>
-</body>
-</html>
+    ]
+}</script>
+<script type="application/ld+json" data-page-schema="">{
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://blackholesys.com/tools/blackhole-qr/#webpage",
+    "url": "https://blackholesys.com/tools/blackhole-qr/",
+    "name": "Blackhole QR Studio | Free Static QR Generator",
+    "inLanguage": "en",
+    "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://blackholesys.com/#website",
+        "url": "https://blackholesys.com/",
+        "name": "Blackhole Systems"
+    }
+}</script>
+</body></html>

@@ -6,16 +6,16 @@ const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const imports = file => [...read(file).matchAll(/@import\s+['"]([^'"]+)['"]/g)].map(match => match[1]);
 
-test('both HTML entries load the same common layer before their page styles', () => {
+test('all localized entries load the common layer before page styles and locale controls', () => {
     let sharedRevision;
-    for (const file of ['index.html', 'tools/blackhole-qr/index.html']) {
+    for (const file of ['index.html', 'es/index.html', 'tools/blackhole-qr/index.html', 'es/herramientas/generador-qr/index.html']) {
         const links = [...read(file).matchAll(/<link\b[^>]*\bhref="([^"]+\.css(?:\?[^"#]*)?)"/g)]
             .map(match => new URL(match[1], `https://blackhole.test/${file}`));
         const local = links.filter(url => url.origin === 'https://blackhole.test');
         const names = local.map(url => path.posix.basename(url.pathname));
-        assert.deepEqual(names, file === 'index.html'
-            ? ['fonts.css', 'icons.css', 'shared.css', 'style.css']
-            : ['fonts.css', 'icons.css', 'shared.css', 'responsive-shared.css', 'qr-studio.css']);
+        assert.deepEqual(names, file === 'index.html' || file === 'es/index.html'
+            ? ['fonts.css', 'icons.css', 'shared.css', 'style.css', 'locale.css']
+            : ['fonts.css', 'icons.css', 'shared.css', 'responsive-shared.css', 'qr-studio.css', 'locale.css']);
         const revision = local.find(url => url.pathname.endsWith('/shared.css')).search;
         assert.match(revision, /^\?v=\d+\.\d+\.\d+$/);
         if (sharedRevision) assert.equal(revision, sharedRevision);

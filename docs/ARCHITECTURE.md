@@ -2,13 +2,19 @@
 
 Implementation reference for the public Blackhole Systems website and QR Studio. For the project overview, see the [README](../README.md); for setup and verification, see [Development](DEVELOPMENT.md).
 
+## English And Spanish Pages
+
+The homepage and QR Studio have four static, independently indexable EN/ES entries. `scripts/build-pages.cjs` combines the authored English HTML, approved Spanish catalogs in `resources/locales/` and the shared project renderer. It emits complete Spanish content and 24 initial cards per homepage, plus reciprocal language links, canonicals and the four-route sitemap. No hosting runtime or automatic language redirect is required. See [Localization](LOCALIZATION.md) for source ownership and regeneration.
+
+Shared modules use `BH.I18n` for runtime messages and immutable localized project views. English retains its authored fallbacks. Explicit language navigation warns about unsent drafts without sending or storing them. The approved selector and enlarged-text adjustments live in `assets/css/locale.css`; the hero renderer, original button styles and transport contracts remain unchanged.
+
 File paths in inline code refer to the repository root. These contracts describe implemented behavior, not a guarantee about production hosting or physical-device performance.
 
 ## Project Archive
 
 The portfolio has its own curated dataset in `assets/js/modules/projects-data.js`. Shared rendering, filtering, and modal modules consume that list, including the project counter and detail metadata.
 
-The archive currently contains 24 projects. Each record has a `preview` object with a local image path, intrinsic dimensions and, where needed, a descriptive alternative to the default website preview label. Reviewed masters remain in `assets/images/projects/`. The optional generated `projects-media.js` registry supplies card candidates to the shared `renderProjectPreview` renderer; missing metadata safely retains original-only rendering. A record can provide a public `url`, a public `sourceUrl`, or neither. The assistant indexes project names and IDs for every record, and domains only for public project sites. The Lab filter identifies experimental work independently from client project statuses.
+The archive currently contains 24 projects. Each record has a `preview` object with a local image path, intrinsic dimensions and, where needed, a descriptive alternative to the default website preview label. Reviewed masters remain in `assets/images/projects/`. The optional generated `projects-media.js` registry supplies card candidates to the shared `renderProjectPreview` renderer; missing metadata safely retains original-only rendering for dynamically built cards. The EN/ES entries already contain valid candidate attributes, so hydration preserves them even if that optional runtime registry is unavailable. Modals still use the original image. A record can provide a public `url`, a public `sourceUrl`, or neither. The assistant indexes project names and IDs for every record, and domains only for public project sites. The Lab filter identifies experimental work independently from client project statuses.
 
 Card previews use native lazy loading with `srcset`/`sizes` when a smaller candidate passes the build checks. The original remains the maximum-resolution candidate and fallback. Card images use `object-fit: contain` in consistent 16:9 frames; mismatched aspect ratios show the frame background instead of cutting off the preview. Modals load the original eagerly, without `srcset`, and preserve the original aspect ratio at full width. A failed derivative retries the original before the existing category fallback. Each card shows its first four stack items as one evenly spaced row of circular local SVG icons above its actions. The icons are labelled and non-interactive; the full stack remains readable in the modal.
 
@@ -20,7 +26,7 @@ Landing-only `projects-layout.js` registers `BH.initProjectLayout`, which runs a
 
 Compact project styles are opt-in under `html.has-project-layout #deployments`; Services owns its independent `#capabilities` rules in `sections/services.css`. Both grids use a 20rem column minimum within available width, so normal tablet layouts can use two columns while enlarged text can return to one. Services keeps 24px card padding, 32px header/grid spacing, 24px card gaps and 41px from the final bullet to the original action, including the divider. Project introduction/controls and controls/grid gaps are 24px. These are section-owned values, not global spacing or button changes. All 24 records remain initially visible, including Python and non-WordPress projects; Featured is not the default.
 
-Landing-only `text-reflow.js` registers `BH.initTextReflow` after project layout and before reveals. A hidden, fixed 1rem probe observes changes to the authored 16px root-font baseline, including an already enlarged first load. Above that baseline, `data-text-reflow-enlarged` enables section-owned header/button wrapping in Services and action-group wrapping in project cards and modals. Underscore-separated action labels gain optional `wbr` breaks without changing their text, accessible names or destinations. Current modal labels are observed, so changing projects does not restore a previous project's label. Returning to 100% restores original label markup and disables these styles. ResizeObserver is preferred; root style/class observation and window resize form the fallback. Missing required APIs/targets leave the original content intact, and duplicate mounting is guarded. Normal button styles, hero, filtering and modal navigation are not changed.
+Shared `text-reflow.js` registers `BH.initTextReflow` on the landing and QR entries. A hidden, fixed 1rem probe observes changes to the authored 16px root-font baseline, including an already enlarged first load. Above that baseline, `data-text-reflow-enlarged` enables section-owned header/button wrapping in Services, action-group wrapping in project cards and modals, and the approved language/header/QR reflow. Underscore-separated action labels gain optional `wbr` breaks without changing their text, accessible names or destinations. Current modal labels are observed, so changing projects does not restore a previous project's label. Returning to 100% restores original label markup and disables these styles. ResizeObserver is preferred; root style/class observation and window resize form the fallback. Project-label handling is optional on standalone tools. Missing required APIs leave the original content intact, and duplicate mounting is guarded. Normal button styles, hero, filtering and modal navigation are not changed.
 
 An independent CSS-only rule up to 360px lets `#deployments .d-actions` and its direct terminal buttons wrap according to their intrinsic width, including at normal text size and without the optional text adapter. At 320px paired actions become two full-width 40px rows with the existing 8px gap and 15px footer top padding. Their font, icons, decoration and destinations stay unchanged; one-action footers keep one row. This rule belongs to project cards only, not modal actions, Services, hero buttons or shared tokens. Wider layouts retain their previous composition.
 
@@ -94,7 +100,7 @@ The footer Signal Log newsletter currently opens an email handoff to `info@black
 
 Service descriptions and their English/Spanish follow-up questions live together in `assistant-data.js`. Each initial service reply asks one concise question tailored to that service. Response copy uses visitor-facing language rather than internal handoff terminology; editorial checks cover the localized prompts and Spanish question punctuation alongside the behavior tests.
 
-The landing assistant is a deterministic local advisor, not a generative AI model. It uses no external AI provider, API key, backend conversation endpoint or dashboard client records. Its curated service knowledge covers the nine public service headings plus website, reservation, dashboard and WordPress inquiries. The public project archive is its sole source for project names, domains, summaries and statuses; project summaries retain their authored English text.
+The landing assistant is a deterministic local advisor, not a generative AI model. It uses no external AI provider, API key, backend conversation endpoint or dashboard client records. Its curated service knowledge covers the nine public service headings plus website, reservation, dashboard and WordPress inquiries. The public project archive is its sole source for project names and domains; approved project summaries and display statuses follow the conversation language through localized views. Page language initializes the conversation without preventing an explicit conversational language change.
 
 Routing treats service domains separately from price, timing, support and contact intent. Whole-keyword matching, clause-local negation and clarification replace substring scoring and duplicate-keyword weighting. Ambiguous service choices remain pending until resolved. These rules do not claim unrestricted language understanding; unclear requests are clarified instead of receiving invented facts, prices or delivery promises.
 
@@ -274,16 +280,24 @@ blackhole-systems-web/
 ├── docs/
 │   ├── ARCHITECTURE.md
 │   ├── DEVELOPMENT.md
+│   ├── LOCALIZATION.md
 │   └── images/
 ├── scripts/
 │   ├── build-icons.cjs
+│   ├── build-pages.cjs
 │   └── build-media.cjs
 ├── tests/
+├── resources/locales/
+├── es/
+│   ├── index.html
+│   ├── site.webmanifest
+│   └── herramientas/generador-qr/index.html
 ├── assets/
 │   ├── css/
 │   │   ├── style.css
 │   │   ├── shared.css
 │   │   ├── fonts.css
+│   │   ├── locale.css
 │   │   ├── responsive-shared.css
 │   │   ├── variables.css
 │   │   ├── base.css
@@ -304,12 +318,14 @@ blackhole-systems-web/
 │   ├── vendor/
 │   └── js/
 │       ├── app.js
+│       ├── locales/
 │       ├── modules/
 │       │   ├── assistant/
 │       │   ├── effects/
 │       │   ├── forms/
 │       │   ├── projects-*.js
 │       │   ├── page-boot.js
+│       │   ├── i18n.js
 │       │   ├── hero-blackhole-boot.js
 │       │   ├── hero-blackhole.js
 │       │   ├── reveal.js

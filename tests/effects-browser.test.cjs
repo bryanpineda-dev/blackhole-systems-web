@@ -37,13 +37,14 @@ test('real CSS stars and testimonial particles pause offscreen without resetting
     const { page, context, errors } = await mountFixture();
     try {
         await waitState(page, '.star, .signal-particle', 'running');
-        await page.evaluate(async () => { await Promise.all(document.getAnimations().map(animation => animation.ready)); });
+        // Transient comet animations can finish while the clock subjects are mounting.
+        await page.locator('.star, .signal-particle').evaluateAll(nodes => Promise.all(nodes.flatMap(node => node.getAnimations()).map(animation => animation.ready)));
         const first = await page.locator('.star').first().evaluate(node => node.getAnimations()[0].currentTime);
         await page.waitForTimeout(100);
         assert.ok(await page.locator('.star').first().evaluate(node => node.getAnimations()[0].currentTime) > first);
         await page.evaluate(() => scrollTo(0, 1800));
         await waitState(page, '.star, .signal-particle', 'paused');
-        await page.evaluate(async () => { await Promise.all(document.getAnimations().map(animation => animation.ready)); });
+        await page.locator('.star, .signal-particle').evaluateAll(nodes => Promise.all(nodes.flatMap(node => node.getAnimations()).map(animation => animation.ready)));
         const paused = await page.locator('.star').first().evaluate(node => node.getAnimations()[0].currentTime);
         await page.waitForTimeout(120);
         assert.equal(await page.locator('.star').first().evaluate(node => node.getAnimations()[0].currentTime), paused);

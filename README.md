@@ -11,6 +11,7 @@ The public website and portfolio of Blackhole Systems: a developer-led studio bu
 The site brings the studio's work, services and contact experience together in a responsive interface, with a cinematic 3D hero and a static fallback for unsupported browsers or reduced motion.
 
 - **Project archive:** 24 projects with technical details, filters and reviewed previews. External actions distinguish project websites from public source code.
+- **English and Spanish:** separate static URLs, matching EN/ES controls and localized project details, inquiry states, assistant UI and QR controls. Language changes do not submit or persist visitor content.
 - **Services and workflow:** custom interfaces, business software, integrations and automation, presented through the studio's visual identity.
 - **Compact portfolio flow:** the project introduction precedes the original filters up to 1024px, with a visible/total count and all 24 cards shown initially. Services and projects use two columns when the content width permits, retaining one column on phones.
 - **Guided project assistant:** a local, rule-based advisor with English/Spanish follow-ups and conversation context. It does not use an external generative AI API.
@@ -36,6 +37,8 @@ The portfolio keeps its own curated public dataset. It is separate from the oper
 ## Blackhole QR Studio
 
 A standalone tool at `/tools/blackhole-qr/`, sharing the website's visual language, loader and cursor without loading the landing's 3D scene.
+
+Its Spanish equivalent is `/es/herramientas/generador-qr/`; the Spanish landing is `/es/`. Both languages share the same fonts, media and QR engine. These paths describe the repository, not an automatic production deployment.
 
 - Generate static QR codes for **URLs, text, WhatsApp and WiFi**.
 - Customize colors, size, margin and an optional center logo.
@@ -71,16 +74,24 @@ python -m http.server 5500 --bind 127.0.0.1
 ```
 
 - Website: <http://127.0.0.1:5500/>
+- Spanish website: <http://127.0.0.1:5500/es/>
 - QR Studio: <http://127.0.0.1:5500/tools/blackhole-qr/>
+- Spanish QR Studio: <http://127.0.0.1:5500/es/herramientas/generador-qr/>
 
 Node.js is not needed just to serve the pages. Development checks require Node.js 22 or newer:
 
 ```bash
 npm ci
+npm run build:pages
+npm run check:pages
 npm run test:all
 ```
 
 Browser tests use installed Google Chrome by default and intercepted local resources, without submitting real leads or messages. See [Development](docs/DEVELOPMENT.md) for browser setup, asset maintenance and deployment checks.
+
+The two English HTML entries remain the authoring sources. After editing their text or project data, update `resources/locales/es.json` and `resources/locales/projects.es.json`, then regenerate the four public entries with `build:pages`. Generation uses the existing development-only Playwright/Chrome dependency; the host still needs only static files. Runtime strings use stable keys in `assets/js/locales/es.js` and shared modules, not per-language copies of application code.
+
+See [Localization](docs/LOCALIZATION.md) for route ownership, metadata, draft handling and bilingual verification.
 
 ## Documentation
 
@@ -91,11 +102,22 @@ Browser tests use installed Google Chrome by default and intercepted local resou
 
 ## Current Version
 
-Website version: **1.0.23**
+Website version: **1.1.0**
 
-Deployment tag: `v1.0.23`
+Release tag: `v1.1.0`
+
+Status: release prepared for manual versioning, not deployed. Last deployed website release: `v1.0.23`.
 
 Release changes:
+
+- Integrate the approved EN/ES landing and QR pages without changing the normal hero, original buttons or 3D scene code.
+- Serve localized content and all 24 project cards in initial HTML; hydrate the same cards while retaining filters, modals, original IDs, links and technology keys.
+- Add reciprocal language URLs, self-canonicals, localized social/page metadata, a Spanish app manifest and the four real sitemap routes. No browser/IP redirects, language cookies or Search Console changes.
+- Localize inquiry validation and response states, newsletter drafts, project actions, review controls and assistant initialization. Preserve the lead API endpoints, request fields and channel; do not ship prototype mock responses.
+- Integrate the approved selector and enlarged-text reflow. Retain 18/22px hero gaps on compact layouts, 15/62px on desktop and the 40px contact gap. Keep the QR logo readable when text grows.
+- Add deterministic static generation and EN/ES browser/contract checks. Development and private review artifacts stay outside the public package.
+
+### Previous Release: v1.0.23
 
 - Restore project-modal reading position at enlarged text sizes as well as normal size, retaining focus and the opener's viewport position after a resize.
 - Honor initial/live reduced motion in the WebGPU hero: keep the existing static image, omit the engine on an initially reduced-motion visit, and pause/resume the same scene without changing its normal shader, camera, materials or buttons.

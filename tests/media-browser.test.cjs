@@ -106,16 +106,21 @@ test('a failed card candidate retries the original before falling back to its ca
     } finally { await context.close(); }
 });
 
-test('missing optional preview metadata keeps original card and modal rendering', { timeout: 45000 }, async () => {
+test('missing optional runtime metadata preserves prerendered cards and original modal rendering', { timeout: 45000 }, async () => {
     const { page, context, errors } = await openPage(browser, { overrides: { 'assets/js/modules/projects-media.js': '' } });
     try {
         await page.locator('#page-loader').waitFor({ state: 'detached' });
         const image = page.locator('[data-project-id="BH-001"] [data-project-preview]');
         await image.scrollIntoViewIfNeeded(); await image.evaluate(node => node.decode());
-        assert.equal(await image.getAttribute('srcset'), null);
-        assert.equal(fileOf(await image.evaluate(node => node.currentSrc)), master);
+        assert.equal(await page.evaluate(() => window.BlackholeSystemsProjects.previewMedia), undefined);
+        assert.equal(await image.getAttribute('src'), master);
+        assert.ok((await image.getAttribute('srcset')).includes(master + ' 1440w'));
+        const selected = fileOf(await image.evaluate(node => node.currentSrc));
+        assert.ok([master, ...manifest.projects[master].map(candidate => candidate.src)].includes(selected));
         await page.locator('[data-project-details="BH-001"]').click();
         await page.locator('[data-project-modal] [data-project-preview]').evaluate(node => node.decode());
+        assert.equal(await page.locator('[data-project-modal] [data-project-preview]').getAttribute('srcset'), null);
+        assert.equal(fileOf(await page.locator('[data-project-modal] [data-project-preview]').evaluate(node => node.currentSrc)), master);
         assert.deepEqual(errors, []);
     } finally { await context.close(); }
 });

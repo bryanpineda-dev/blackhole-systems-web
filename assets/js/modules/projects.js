@@ -29,7 +29,11 @@
             container.dataset.previewFallbackReady = 'true';
         });
 
-        grid.innerHTML = projects.map(namespace.renderProjectCard).join('');
+        const existingCards = Array.from(grid.children || []);
+        const locale = BH.I18n?.locale() || 'en';
+        const canHydrate = grid.dataset?.projectLocale === locale && existingCards.length === projects.length &&
+            existingCards.every((card, index) => card.dataset.projectId === projects[index].id);
+        if (!canHydrate) grid.innerHTML = projects.map(namespace.renderProjectCard).join('');
 
         if (count) {
             count.textContent = String(projects.length);

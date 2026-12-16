@@ -67,7 +67,7 @@
             loader.id = 'page-loader';
             loader.setAttribute('role', 'status');
             loader.setAttribute('aria-live', 'polite');
-            loader.setAttribute('aria-label', 'Initializing Blackhole Systems');
+            loader.setAttribute('aria-label', BH.I18n?.translate('loader.label', 'Initializing Blackhole Systems') || 'Initializing Blackhole Systems');
             document.body.prepend(loader);
         }
 
@@ -113,6 +113,9 @@
 
     BH.initPageBoot = function initPageBoot() {
         const tokens = getBootTokens();
+
+        if (hasToken(tokens, 'text-reflow')) initOnce('text-reflow', BH.initTextReflow);
+        if (hasToken(tokens, 'locale')) initOnce('locale', BH.initLocaleControls);
 
         if (hasToken(tokens, 'loader')) {
             if (!initOnce('loader', () => {

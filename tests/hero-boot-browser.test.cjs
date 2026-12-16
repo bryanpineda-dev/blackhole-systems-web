@@ -43,7 +43,7 @@ async function withPage(options, run) {
         if (relative === options.failPath) return route.fulfill({ status: 404, body: 'Injected missing module' });
         try {
             let body = await fs.readFile(file);
-            if (relative === 'index.html' && options.removeStage) body = body.toString().replace(' data-hero-blackhole ', ' data-hero-placeholder ');
+            if (relative === 'index.html' && options.removeStage) body = body.toString().replace(/\sdata-hero-blackhole(?:="")?(?=[\s>])/, ' data-hero-placeholder=""');
             if (relative === 'index.html' && options.removeParent) body = body.toString().replace('class="hero-section"', 'class="hero-placeholder"');
             if (relative === scenePath && options.supported) body = options.sceneSource || sceneStub;
             return route.fulfill({ contentType: types[path.extname(file)] || 'application/octet-stream', body });
@@ -73,6 +73,7 @@ for (const width of [1440, 390]) {
 for (const missing of ['removeStage', 'removeParent']) {
     test(`${missing} prevents scene import even when the WebGPU property exists`, async () => {
         await withPage({ supported: true, [missing]: true }, async ({ page, requests, errors }) => {
+            if (missing === 'removeStage') assert.equal(await page.locator('[data-hero-blackhole]').count(), 0);
             await page.locator('#page-loader').waitFor({ state: 'detached' });
             assert.equal(requests.includes(scenePath), false);
             assert.equal(requests.some(file => file.startsWith('assets/vendor/three/')), false);

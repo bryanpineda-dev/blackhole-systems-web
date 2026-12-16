@@ -20,7 +20,7 @@
             if (intents.length) lines.push((es ? 'Temas' : 'Topics') + ': ' + intents.map(id => local(catalog[id], language, 'label')).join(', '));
             const context = state ? state.details.join('\n') : userMessage;
             if (context) lines.push((es ? 'Detalles del proyecto' : 'Project details') + ':\n' + context);
-            lines.push('https://blackholesys.com/');
+            lines.push(es ? 'https://blackholesys.com/es/' : 'https://blackholesys.com/');
             return links.whatsapp + '?text=' + encodeURIComponent(lines.join('\n\n'));
         }
 
@@ -66,8 +66,9 @@
                 if (state.project) {
                     title(state.project.name + ' / ' + state.project.id);
                     // Quote facts from the public dataset, not operational records.
-                    say(state.project.summary);
-                    say(text('Project status: ', 'Estado del proyecto: ') + state.project.status);
+                    const project = BH.I18n?.project(state.project, state.language) || state.project;
+                    say(project.summary);
+                    say(text('Project status: ', 'Estado del proyecto: ') + project.status);
                 } else {
                     say(projects.length ? text('The public portfolio includes ' + projects.length + ' projects with their status and implementation details. Which project would you like to use as a reference?', 'En el portafolio hay ' + projects.length + ' proyectos con su estado y detalles de desarrollo. \u00bfHay alguno que quieras usar como referencia?') : text('You can browse the public portfolio for project details.', 'Puedes consultar el portafolio para ver los detalles de los proyectos.'));
                 }

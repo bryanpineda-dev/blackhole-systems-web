@@ -323,7 +323,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
             await page.locator('#page-loader').waitFor({ state: 'detached' });
             assert.equal(await page.locator('#cursor-dot').count(), 1);
             assert.equal(await page.locator('#cursor-ring').count(), 1);
-            assert.equal(await page.evaluate(() => window.BlackholeSystems.pageBootState.initialized.size), 4);
+            assert.deepEqual(await page.evaluate(() => [...window.BlackholeSystems.pageBootState.initialized].sort()), ['cursor', 'loader', 'locale', 'reveal', 'stars', 'text-reflow'].sort());
             assert.ok(await page.locator('[data-qr-preview] canvas, [data-qr-preview] svg').count());
             await page.locator('[data-qr-type="text"]').click();
             await page.locator('[data-qr-text]').fill('Blackhole regression check');
@@ -823,7 +823,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
                 assert.ok(url.searchParams.get('text').includes('https://blackholesys.com/#capabilities'));
                 assert.equal(service.target, '_blank'); assert.ok(service.rel.includes('noopener'));
             }
-            assert.deepEqual(await page.locator('.header-action a,.mobile-command-cta a,.hero-actions a[href="#contact"],.workflow-actions a[href="#contact"]')
+            assert.deepEqual(await page.locator('.header-action .btn-glass a,.mobile-command-cta a,.hero-actions a[href="#contact"],.workflow-actions a[href="#contact"]')
                 .evaluateAll(nodes => nodes.map(node => node.getAttribute('href'))), ['#contact', '#contact', '#contact', '#contact']);
             const service = page.locator('.btn-morph').first();
             await service.scrollIntoViewIfNeeded(); await page.mouse.move(0, 0);

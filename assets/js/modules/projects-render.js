@@ -4,6 +4,10 @@
  */
 (function (namespace) {
     'use strict';
+    const i18n = () => window.BlackholeSystems?.I18n;
+    const t = (key, fallback, values) => i18n()?.translate(key, fallback, values) ?? fallback;
+    const asset = value => i18n()?.assetUrl(value) || value;
+    const local = project => i18n()?.project(project) || project;
 
     function escapeHtml(value) {
         return String(value || '')
@@ -72,7 +76,7 @@
 
     function renderIcon(icon, viewBox = '0 0 24 24') {
         const id = escapeHtml(icon);
-        return `<i class="${id} bh-icon" aria-hidden="true"><svg class="bh-icon-svg" viewBox="${viewBox}" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg?v=1.0.10#${id}"></use></svg></i>`;
+        return `<i class="${id} bh-icon" aria-hidden="true"><svg class="bh-icon-svg" viewBox="${viewBox}" aria-hidden="true" focusable="false"><use href="${asset('assets/icons/icons.svg?v=1.0.10')}#${id}"></use></svg></i>`;
     }
 
     function renderProjectStack(stack) {
@@ -85,18 +89,19 @@
     function renderList(items) {
         return (items || []).map((item) => `
             <li>
-                <i class="ri-arrow-right-s-line bh-icon" aria-hidden="true"><svg class="bh-icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg?v=1.0.10#ri-arrow-right-s-line"></use></svg></i>
+                <i class="ri-arrow-right-s-line bh-icon" aria-hidden="true"><svg class="bh-icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="${asset('assets/icons/icons.svg?v=1.0.10')}#ri-arrow-right-s-line"></use></svg></i>
                 <span>${escapeHtml(item)}</span>
             </li>
         `).join('');
     }
 
     function renderProjectMeta(project) {
+        project = local(project);
         const metadata = [
-            { icon: 'ri-building-4-line', label: 'Industry', value: project.industry },
-            { icon: 'ri-layout-masonry-line', label: 'Type', value: project.type },
-            { icon: 'ri-user-star-line', label: 'Role', value: project.role },
-            { icon: 'ri-links-line', label: 'Association', value: project.association || 'Direct build' }
+            { icon: 'ri-building-4-line', label: t('project.industry', 'Industry'), value: project.industry },
+            { icon: 'ri-layout-masonry-line', label: t('project.type', 'Type'), value: project.type },
+            { icon: 'ri-user-star-line', label: t('project.role', 'Role'), value: project.role },
+            { icon: 'ri-links-line', label: t('project.association', 'Association'), value: project.association || t('project.direct', 'Direct build') }
         ];
 
         return metadata.map((item) => `
@@ -119,22 +124,23 @@
         const media = namespace.previewMedia;
         const candidates = loading !== 'eager' && media?.sources?.[preview.src];
         const responsive = candidates?.length
-            ? `srcset="${escapeHtml([...candidates, { src: preview.src, width: preview.width }].map(candidate => `${candidate.src} ${candidate.width}w`).join(', '))}" sizes="${escapeHtml(media.cardSizes)}"`
+            ? `srcset="${escapeHtml([...candidates, { src: preview.src, width: preview.width }].map(candidate => `${asset(candidate.src)} ${candidate.width}w`).join(', '))}" sizes="${escapeHtml(media.cardSizes)}"`
             : '';
 
         return `${fallback}<img class="project-preview-image" data-project-preview
-            src="${escapeHtml(preview.src)}" ${responsive} alt="${escapeHtml(preview.alt || `Homepage preview of ${project.name}`)}"
+            src="${escapeHtml(asset(preview.src))}" ${responsive} alt="${escapeHtml(t('project.preview', preview.alt || `Homepage preview of ${project.name}`, { name: project.name }))}"
             width="${escapeHtml(preview.width)}" height="${escapeHtml(preview.height)}"
             loading="${loading === 'eager' ? 'eager' : 'lazy'}" decoding="async">`;
     }
 
     function getProjectLink(project) {
-        if (project.url) return { href: project.url, label: 'LIVE_URL' };
-        if (project.sourceUrl) return { href: project.sourceUrl, label: 'SOURCE_CODE' };
+        if (project.url) return { href: project.url, label: t('project.live', 'LIVE_URL') };
+        if (project.sourceUrl) return { href: project.sourceUrl, label: t('project.source', 'SOURCE_CODE') };
         return null;
     }
 
     function renderProjectCard(project) {
+        project = local(project);
         const tech = project.stack.slice(0, 4).map((tag) => {
             const label = escapeHtml(tag);
             const icon = stackIcons.get(tag) || [cardStackIcons.get(tag) || 'ri-stack-line'];
@@ -162,13 +168,13 @@
                         <span class="d-type">${escapeHtml(project.industry)}</span>
                     </div>
                     <p class="d-desc">${escapeHtml(project.summary)}</p>
-                    <div class="d-tech" role="group" aria-label="Project technologies">${tech}</div>
+                    <div class="d-tech" role="group" aria-label="${t('project.technologies', 'Project technologies')}">${tech}</div>
 
                     <div class="dossier-footer">
                         <div class="d-actions">
                             <button type="button" class="btn-terminal-sm view-live" data-project-details="${escapeHtml(project.id)}">
-                                <span>VIEW_DETAILS</span>
-                                <i class="ri-file-search-line bh-icon" aria-hidden="true"><svg class="bh-icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg?v=1.0.10#ri-file-search-line"></use></svg></i>
+                                <span>${t('project.details', 'VIEW_DETAILS')}</span>
+                                <i class="ri-file-search-line bh-icon" aria-hidden="true"><svg class="bh-icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="${asset('assets/icons/icons.svg?v=1.0.10')}#ri-file-search-line"></use></svg></i>
                             </button>
                             ${link ? `<a href="${escapeHtml(link.href)}" class="btn-terminal-sm request-demo" target="_blank" rel="noopener">
                                 <span>${escapeHtml(link.label)}</span>
