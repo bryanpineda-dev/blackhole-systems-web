@@ -2,7 +2,7 @@
 
 **Custom software, beyond the website.**
 
-The public website and portfolio of Blackhole Systems: a developer-led studio building websites, commerce platforms, dashboards, automations and connected business systems. This repository also includes Blackhole QR Studio, a free browser-based utility.
+Blackhole Systems builds websites, commerce platforms, dashboards, automations and connected business systems. This repository contains its public website and project archive, alongside Blackhole QR Studio, a free browser-based utility.
 
 ![Blackhole Systems desktop landing page with its rendered WebGPU blackhole hero](docs/images/landing-desktop.webp)
 
@@ -102,13 +102,23 @@ See [Localization](docs/LOCALIZATION.md) for route ownership, metadata, draft ha
 
 ## Current Version
 
-Website version: **1.1.0**
+Website version: **1.1.1**
 
-Release tag: `v1.1.0`
+Deployment tag: `v1.1.1`
 
-Status: release prepared for manual versioning, not deployed. Last deployed website release: `v1.0.23`.
+Status: release prepared for manual versioning and packaging, not deployed. Last deployed website release: `v1.1.0`.
 
 Release changes:
+
+- Integrate the approved company voice in English and Spanish: About, workflow, project introduction, contact, footer, metadata, WhatsApp drafts, assistant responses and inquiry feedback. Do not add a biography or an unconfirmed team.
+- Use the approved About heading: "Websites and custom software, / from design to implementation." and "Sitios web y software a medida, / del diseño a la implementación." Preserve the existing type size and allow natural wrapping on narrower screens.
+- Replace the language capsule with equal 44px minimum targets, a separator and blue active underline. Keep the desktop selector inline, the compact landing selector inside the menu and the narrow QR language row in normal flow.
+- Keep all 24 project records and their agency associations; omit the personal role field from the visible modal without changing the registry or inventing team authorship.
+- Omit the personally addressed MyChoice testimonial from the public selection. Preserve the other four quotes and existing review interaction; do not rewrite client statements.
+- Use a controlled localized inquiry receipt in both languages instead of displaying the API's personal success message. Preserve endpoint, payload, validation and newer-edit protection.
+- Preserve the hero, blackhole renderer, original button families, project destinations and contact spacing. Add company-copy, question-punctuation and selector checks; remove the private prototype after verification. No hosting or dashboard changes are included.
+
+### Previous Release: v1.1.0
 
 - Integrate the approved EN/ES landing and QR pages without changing the normal hero, original buttons or 3D scene code.
 - Serve localized content and all 24 project cards in initial HTML; hydrate the same cards while retaining filters, modals, original IDs, links and technology keys.

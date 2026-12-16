@@ -7,7 +7,7 @@ The approved landing and QR composition is shared by four static pages:
 | Landing | `/` | `/es/` |
 | QR Studio | `/tools/blackhole-qr/` | `/es/herramientas/generador-qr/` |
 
-This is a local code integration until Bryan publishes a reviewed release. It does not open the dashboard or change its data, SMTP, access rules or API configuration.
+Version 1.1.0 is deployed. The approved 1.1.1 correction is a local integration until a reviewed release is published. It does not open the dashboard or change its data, SMTP, access rules or API configuration.
 
 ## Content Ownership
 
@@ -23,6 +23,16 @@ English HTML is both authored structure and generated-card output. The generator
 
 Output comparison normalizes checkout CRLF to LF so Windows line-ending preferences do not produce false stale-file failures. Changed generated output uses LF and omits trailing spaces.
 
+## Editorial Contract
+
+Public company copy speaks about Blackhole Systems, not an individual developer. Do not introduce a biography, personal contact, founder Person, CV-style role or unconfirmed team. Retain accurate project associations and technical source URLs; a visitor's first-person inquiry and a client's authentic quotation are not company narration.
+
+The approved About heading is `Websites and custom software,<br>from design to implementation.` / `Sitios web y software a medida,<br>del diseño a la implementación.` Keep the existing typography. It occupies two lines at 1440px and wraps naturally in narrower columns; do not shrink the type or widen another section to force two physical lines everywhere.
+
+Direct Spanish questions require opening and closing punctuation, including runtime assistant prompts. An indirect clause such as `Describí qué querés construir` is not a direct question. Review the complete reading in both languages, not only keyword matches or overflow results.
+
+The personally addressed MyChoice testimonial is omitted from the public selection rather than rewritten. The other four quotes remain unchanged; review controls derive their count from the actual cards. The public project registry retains its facts, while visible modal metadata contains industry, type and association without the personal role field.
+
 ## URLs And Delivery
 
 Each page has its own canonical and reciprocal `en`, `es` and `x-default` references. The general fallback remains the existing English URL. There is no automatic redirect based on IP, cookie, browser settings or a stored preference.
@@ -35,7 +45,7 @@ The sitemap contains only the four implemented pages. Its modification dates des
 
 Language selection navigates to the real equivalent page and retains the anchor. If an inquiry, newsletter, assistant input or QR field has unsaved content, a confirmation is required. Canceling keeps content, focus and the mobile menu; accepting discards page-local inputs. No visitor content is translated, auto-submitted or stored to support language switching.
 
-Inquiry endpoints, fields, select values, channel and timeout remain the same. English retains existing server messages. Spanish uses localized, safe UI states for success, validation rejection, rate limiting and transport errors instead of displaying untranslated server text. Newer edits made during a request remain protected.
+Inquiry endpoints, fields, select values, channel and timeout remain the same. Both languages use a controlled localized success receipt, so a personal message returned by the API cannot replace the company voice. English retains existing server error messages; Spanish uses localized, safe UI states for validation rejection, rate limiting and transport errors instead of displaying untranslated server text. Newer edits made during a request remain protected.
 
 The newsletter still opens a reviewable email draft. The assistant remains a local rule-based guide, now initialized from the page language while retaining explicit conversational language changes. Its project facts come from the public catalog, not operational dashboard records.
 
@@ -43,13 +53,15 @@ QR payloads, WiFi credentials, visitor messages and logo files are not translate
 
 ## Layout And Verification
 
-`locale.css` contains the approved selector and enlarged-text-only layout. It does not replace existing brand tokens, buttons, scene parameters or normal desktop layout. The shared text-size probe now supports QR as well as project action labels.
+`locale.css` contains the approved selector and enlarged-text layout. The selector uses 44px minimum links, a separator, a blue active underline and keyboard focus; no filled capsule. At intermediate desktop widths its navigation padding/gaps leave room for the selector inline. On compact landings it remains inside the menu; the narrow QR language row stays in normal header flow. Original button styles, hero content and scene parameters remain unchanged. The shared text-size probe supports QR as well as project action labels.
 
-At normal size, preserve hero title/copy/action gaps and the 40px contact separation. On compact QR screens the new language row reserves 56px; at enlarged text the header flows into rows so the logo does not shrink. Enlarged hero buttons, navigation and long words reflow without reducing fonts.
+At normal size, preserve hero title/copy/action gaps and the 40px contact separation. The About heading-to-paragraph gap remains 15px. At enlarged text the QR header flows into rows so the logo does not shrink. Enlarged hero buttons, navigation and long words reflow without reducing fonts.
 
 The full-button audit also requires enlarged-only wrapping for the inquiry submit button and sufficient line height/padding for multiline QR preset labels. These rules leave the 100% controls unchanged.
 
 `tests/i18n-browser.test.cjs` covers five viewports from 320 to 1440px in EN/ES at 100% and 200%, native keyboard navigation/cancellation, all 48 project dialogs, simulated inquiry responses, static Spanish HTML and QR parity/downloads. Its enlargement helper also doubles pixel-defined text; it is not just a DPR change or a claim of physical-device/WCAG certification.
+
+`tests/brand-copy.test.cjs` and `tests/brand-copy-browser.test.cjs` guard the approved heading, company narration, runtime messages, direct-question punctuation, faithful project metadata, selector geometry and keyboard focus. Technical checks do not replace reading the copy and viewing real screenshots.
 
 Newsletter checks intercept the mail draft assignment inside the test fixture, validate its localized subject/body and measure the temporary submit state at 200%. They never open an email client or replace the public newsletter transport.
 

@@ -60,9 +60,9 @@ test('portfolio records, filters and rendering share a valid unique dataset', ()
         for (const filter of project.filters) assert.ok(filters.has(filter), `${project.id}: unknown filter ${filter}`);
         assert.ok(namespace.renderProjectCard(project).includes(`data-project-id="${project.id}"`));
         const metadata = namespace.renderProjectMeta(project);
-        assert.equal([...metadata.matchAll(/<dt>/g)].length, 4);
-        assert.equal([...metadata.matchAll(/<dd>/g)].length, 4);
-        for (const value of [project.industry, project.type, project.role, project.association || 'Direct build']) {
+        assert.equal([...metadata.matchAll(/<dt>/g)].length, 3);
+        assert.equal([...metadata.matchAll(/<dd>/g)].length, 3);
+        for (const value of [project.industry, project.type, project.association || 'Direct build']) {
             assert.ok(metadata.includes(namespace.escapeHtml(value)));
         }
     }
@@ -84,7 +84,6 @@ test('portfolio records, filters and rendering share a valid unique dataset', ()
     assert.equal(getLink('BH-024').label, 'LIVE_URL');
     assert.equal(getLink('BH-025').label, 'SOURCE_CODE');
     assert.deepEqual(Array.from(namespace.projects.filter(project => project.filters.includes('lab')), project => project.id), ['BH-024', 'BH-025']);
-    assert.ok(read('index.html').includes('Andrea'));
     assert.equal(namespace.escapeHtml('<script>"&\'').includes('<script>'), false);
 });
 

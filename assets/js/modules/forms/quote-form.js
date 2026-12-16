@@ -118,7 +118,7 @@
             clearResetTimer();
 
             if (!endpoint) {
-                setStatus(t('quote.unavailable', 'This form is currently unavailable. Please contact me on WhatsApp.'), 'error');
+                setStatus(t('quote.unavailable', 'This form is currently unavailable. Please contact Blackhole Systems on WhatsApp.'), 'error');
                 setSubmitState(buttonContent('ri-error-warning-line', t('quote.unavailableButton', 'UNAVAILABLE')), 'error');
                 return;
             }
@@ -148,7 +148,7 @@
                 const data = body && typeof body === 'object' ? body : {};
 
                 if (didTimeout || !response.ok || data.ok !== true) {
-                    const fallback = 'Your request could not be sent. Your details were kept; please try again or contact me on WhatsApp.';
+                    const fallback = 'Your request could not be sent. Your details were kept; please try again or contact Blackhole Systems on WhatsApp.';
                     const key = response.status === 429 ? 'quote.rateLimited' : response.status === 422 ? 'quote.invalid' : 'quote.failed';
                     throw new Error(BH.I18n?.locale() === 'es' ? t(key, fallback) : data.message || fallback);
                 }
@@ -159,7 +159,7 @@
                     key !== submittedValues[index]?.[0] || value !== submittedValues[index]?.[1]);
                 setStatus(hasNewEdits
                     ? t('quote.newEdits', 'Your submitted details were received. Newer edits were kept here and were not included in that request.')
-                    : (BH.I18n?.locale() === 'es' ? t('quote.received', 'Your request was received. I will review your project details and get in touch.') : data.message || 'Your request was received. I will review your project details and get in touch.'), 'success');
+                    : t('quote.received', 'Your request was received. Blackhole Systems will contact you to review the project.'), 'success');
                 if (!hasNewEdits) form.reset();
 
                 resetTimer = window.setTimeout(() => {
@@ -170,7 +170,7 @@
             } catch (error) {
                 setSubmitState(buttonContent('ri-error-warning-line', t('quote.retryButton', 'TRY AGAIN')), 'error');
                 setStatus(didTimeout
-                    ? t('quote.timeout', 'The server did not respond in time. Your details were kept. Please retry or contact me on WhatsApp.')
+                    ? t('quote.timeout', 'The server did not respond in time. Your details were kept. Please retry or contact Blackhole Systems on WhatsApp.')
                     : (BH.I18n?.locale() === 'es' && error instanceof TypeError ? t('quote.failed', 'Something went wrong. Please try again or use WhatsApp.') : error.message || t('quote.error', 'Something went wrong. Please try again or use WhatsApp.')), 'error');
 
                 resetTimer = window.setTimeout(() => {

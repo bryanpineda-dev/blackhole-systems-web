@@ -79,7 +79,7 @@ for (const language of ['en', 'es']) {
                 const modal = page.locator('[data-project-modal]');
                 const title = await modal.locator('[data-project-modal-title]').textContent();
                 assert.equal(title, await page.evaluate(id => window.BlackholeSystemsProjects.projects.find(record => record.id === id).name, id));
-                if (language === 'es') assert.ok((await modal.textContent()).includes('Qué desarrollé'));
+                assert.ok((await modal.textContent()).includes(language === 'es' ? 'Trabajo realizado' : 'Work Delivered'));
                 await page.keyboard.press('Escape');
             }
             assert.deepEqual(session.errors, []);
@@ -106,6 +106,9 @@ for (const language of ['en', 'es']) {
             status = 200; await page.locator('#formSubmitBtn').click();
             await page.waitForFunction(() => document.querySelector('[data-form-status]').dataset.status === 'success');
             assert.equal(await page.locator('[name="firstName"]').inputValue(), '');
+            const receipt = await page.locator('[data-form-status]').textContent();
+            assert.ok(receipt.includes('Blackhole Systems'));
+            assert.ok(!receipt.includes('Server response'));
             assert.equal(payloads.length, 3);
             for (const payload of payloads) for (const key of ['name', 'project_type', 'budget_range', 'brief', 'lead_channel', 'source_page']) assert.ok(payload.includes('name="' + key + '"'));
             assert.ok(payloads[0].includes('blackhole-web-quote'));

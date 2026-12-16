@@ -15,7 +15,8 @@ for (const options of scenarios) {
             assert.equal(await page.locator('html.review-controls-prototype').count(), 0);
             assert.equal(await page.locator('[data-review-slider]').getAttribute('data-review-controls-ready'), 'true');
             const heights = [];
-            for (let i = 0; i < 5; i++) {
+            const count = await page.locator('.review-card').count();
+            for (let i = 0; i < count; i++) {
                 await choose(page, i, true); const state = await assertControls(page);
                 assert.equal(state.index, i); heights.push(state.card.height);
             }
@@ -45,7 +46,7 @@ test('Reviews keep the original readable fallback if their optional initializer 
         await page.locator('#page-loader').waitFor({ state: 'detached' });
         assert.equal(await page.locator('html.has-review-controls').count(), 0);
         assert.equal(await page.locator('.review-controls-slot').count(), 0);
-        assert.equal(await page.locator('.reviews-controls').count(), 5);
+        assert.equal(await page.locator('.reviews-controls').count(), 4);
         assert.equal(await page.locator('.review-card').first().evaluate(e => getComputedStyle(e).visibility), 'visible');
         assert.equal(await page.locator('#contact form').count(), 1);
         assert.deepEqual(errors, []); assert.deepEqual(writes, []);

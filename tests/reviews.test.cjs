@@ -29,7 +29,8 @@ test('Reviews keep landing-only ownership, shared tokens and cache identity', ()
     const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
     const qr = fs.readFileSync(path.join(root, 'tools/blackhole-qr/index.html'), 'utf8');
     const css = fs.readFileSync(path.join(root, 'assets/css/sections/reviews-contact.css'), 'utf8');
-    assert.match(html, /reviews-slider\.js\?v=1\.1\.0/); assert.doesNotMatch(qr, /reviews-slider\.js/);
+    const version = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).version;
+    assert.ok(html.includes('reviews-slider.js?v=' + version)); assert.doesNotMatch(qr, /reviews-slider\.js/);
     assert.ok(html.indexOf('<script src="assets/js/modules/reviews-slider.js?v=') < html.indexOf('<script src="assets/js/app.js?v='));
     assert.match(css, /html\.has-review-controls #reviews \.review-dot::before/);
     assert.match(css, /html\.has-review-controls #reviews \.review-waveform\s*\{\s*display: none/);

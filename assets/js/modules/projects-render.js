@@ -100,7 +100,6 @@
         const metadata = [
             { icon: 'ri-building-4-line', label: t('project.industry', 'Industry'), value: project.industry },
             { icon: 'ri-layout-masonry-line', label: t('project.type', 'Type'), value: project.type },
-            { icon: 'ri-user-star-line', label: t('project.role', 'Role'), value: project.role },
             { icon: 'ri-links-line', label: t('project.association', 'Association'), value: project.association || t('project.direct', 'Direct build') }
         ];
 

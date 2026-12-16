@@ -86,7 +86,8 @@ async function assertControls(page) {
                 alignment: getComputedStyle(row).justifyContent }
         };
     });
-    assert.equal(state.groups, 1); assert.equal(state.buttons, 7); assert.equal(state.slots, 5); assert.equal(state.statuses, 1);
+    const count = state.originalContent.length;
+    assert.equal(state.groups, 1); assert.equal(state.buttons, count + 2); assert.equal(state.slots, count); assert.equal(state.statuses, 1);
     assert.equal(state.activeCards, 1); assert.equal(state.selected, 1); assert.equal(state.tabs, 0);
     assert.ok(state.same && state.semantics && !state.focusInert && !state.overflow);
     assert.deepEqual(state.content, state.originalContent);
@@ -134,24 +135,25 @@ async function keyboardPicker(page) {
     await frames(page);
 }
 async function keyboard(page) {
+    const count = await page.locator('.review-card').count();
     const focusIs = async name => assert.equal(await page.evaluate(name => document.activeElement === window.__reviewOriginal[name], name), true);
     const indexIs = async index => assert.equal(await page.locator('[data-review-slider]').getAttribute('data-active-review'), String(index));
     const beforeScroll = await page.evaluate(() => scrollY);
     await page.locator('[data-review-next]').focus();
-    for (let i = 1; i <= 3; i++) { await page.keyboard.press('Enter'); await settled(page); await indexIs(i); await focusIs('next'); }
-    for (const [key, index] of [['Space', 4], ['Enter', 0], ['ArrowLeft', 4], ['ArrowRight', 0]]) {
+    for (let i = 1; i < count - 1; i++) { await page.keyboard.press('Enter'); await settled(page); await indexIs(i); await focusIs('next'); }
+    for (const [key, index] of [['Space', count - 1], ['Enter', 0], ['ArrowLeft', count - 1], ['ArrowRight', 0]]) {
         await page.keyboard.press(key); await settled(page); await indexIs(index); await focusIs('next');
     }
     assert.ok(Math.abs(await page.evaluate(() => scrollY) - beforeScroll) <= 1);
     await page.locator('[data-review-prev]').focus();
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < count; i++) {
         await page.keyboard.press('Tab'); assert.ok(await page.evaluate(i => document.activeElement === window.__reviewOriginal.dots[i], i));
     }
     await page.keyboard.press('Tab'); await focusIs('next'); await page.keyboard.press('Tab');
     assert.equal(await page.locator('.reviews-controls').evaluate(e => e.contains(document.activeElement)), false);
     await page.keyboard.press('Shift+Tab'); await focusIs('next'); await page.keyboard.press('Shift+Tab');
-    await page.keyboard.press('Space'); await settled(page); await indexIs(4);
-    assert.ok(await page.locator('[data-review-dot="4"]').evaluate(e => e === document.activeElement));
+    await page.keyboard.press('Space'); await settled(page); await indexIs(count - 1);
+    assert.ok(await page.locator('[data-review-dot="' + (count - 1) + '"]').evaluate(e => e === document.activeElement));
     await page.evaluate(() => { window.BlackholeSystems.initReviewsSlider(); window.BlackholeSystems.initReviewsSlider(); });
     await page.locator('[data-review-next]').focus(); await page.keyboard.press('Enter'); await settled(page);
     await indexIs(0); await focusIs('next');

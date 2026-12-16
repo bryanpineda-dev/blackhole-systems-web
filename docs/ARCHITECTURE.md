@@ -238,7 +238,7 @@ The runtime uses native grouped buttons instead of incomplete tabs. The current 
 
 The approved styles are opt-in under `html.has-review-controls #reviews`. Visible dots remain 8x8px and the active pill 28x8px; transparent targets are 24x44px (28x44px active), separated by 4px. Arrow controls retain their 44x44px size and original shared appearance. The author/control row retains its existing 20px spacing and can wrap locally rather than invade the adjacent column. Zero-minimum grid containment prevents the original intrinsic-width cut in narrow layouts.
 
-At widths up to 1024px, only the waveform is hidden and the existing three-blue-dot `Client Feedback` pill is centered, without reserved waveform height. Desktop preserves its original waveform and header arrangement. Client quotes, names, project functions, ratings, materials and normal slide animations are unchanged. No shared button token, Contact rule or other section adopts these review-specific dimensions.
+At widths up to 1024px, only the waveform is hidden and the existing three-blue-dot `Client Feedback` pill is centered, without reserved waveform height. Desktop preserves its original waveform and header arrangement. The public selection contains four reviews; the personally addressed MyChoice quote is omitted, not rewritten. Retained quotes, names, project functions, ratings, materials and normal slide animations are unchanged. No shared button token, Contact rule or other section adopts these review-specific dimensions.
 
 ### Feature Modules
 

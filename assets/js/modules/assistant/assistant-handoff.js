@@ -13,7 +13,7 @@
         function buildWhatsAppUrl(service, userMessage, state) {
             const language = state?.language || 'en';
             const es = language === 'es';
-            const lines = [es ? 'Hola Bryan, me gustar\u00eda conversar sobre un proyecto con Blackhole Systems.' : defaultWhatsAppText];
+            const lines = [es ? 'Hola Blackhole Systems, me gustar\u00eda conversar sobre un proyecto con Blackhole Systems.' : defaultWhatsAppText];
             if (service) lines.push((es ? 'Servicio' : 'Service') + ': ' + local(service, language, 'label'));
             if (state?.project) lines.push((es ? 'Proyecto de referencia' : 'Reference project') + ': ' + state.project.name + ' (' + state.project.id + ')');
             const intents = (state?.intents || []).filter(id => !['restart', 'contact'].includes(id));
@@ -51,12 +51,12 @@
                 say(text('What is not working? You can share the error message and any recent changes, but never include passwords, access tokens or private customer data.', '\u00bfQu\u00e9 est\u00e1 fallando? Puedes compartir el mensaje de error y los cambios recientes, sin incluir contrase\u00f1as, tokens ni datos privados de clientes.'));
             } else if (analysis.intent === 'budget') {
                 title(text('Quote: ', 'Cotizaci\u00f3n: ') + label);
-                say(text('The price depends on the scope. Bryan will review your requirements before preparing a quote. Which features are essential for your project?', 'El costo depende del alcance. Bryan revisar\u00e1 lo que necesitas antes de preparar una cotizaci\u00f3n. \u00bfQu\u00e9 funciones son indispensables para tu proyecto?'));
+                say(text('The price depends on the scope. Blackhole Systems will review your requirements before preparing a quote. Which features are essential for your project?', 'El costo depende del alcance. Blackhole Systems revisar\u00e1 lo que necesit\u00e1s antes de preparar una cotizaci\u00f3n. \u00bfQu\u00e9 funciones son indispensables para tu proyecto?'));
             } else if (analysis.intent === 'timeline') {
                 title(text('Timeline: ', 'Plazo: ') + label);
-                say(text('Bryan will confirm the timeline after reviewing the scope, content and integrations. Do you have a launch date in mind?', 'Las fechas de entrega se confirman despu\u00e9s de revisar el alcance, los contenidos y las integraciones. \u00bfTienes una fecha de lanzamiento en mente?'));
+                say(text('Blackhole Systems will confirm the timeline after reviewing the scope, content and integrations. Do you have a launch date in mind?', 'Las fechas de entrega se confirman despu\u00e9s de revisar el alcance, los contenidos y las integraciones. \u00bfTienes una fecha de lanzamiento en mente?'));
             } else if (analysis.intent === 'contact') {
-                title(text('Contact Bryan', 'Contacto con Bryan'));
+                title(text('Contact Blackhole Systems', 'Contacto con Blackhole Systems'));
                 say(text('You can review your inquiry in WhatsApp before sending it, or use the project form.', 'Puedes revisar tu consulta en WhatsApp antes de enviarla, o usar el formulario de proyecto.'));
                 parts.push(link(links.email, 'info@blackholesys.com'));
             } else if (analysis.intent === 'social') {

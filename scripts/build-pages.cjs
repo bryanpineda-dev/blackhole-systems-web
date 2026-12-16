@@ -17,7 +17,7 @@ const updatedScripts = new Set([
     'assets/js/modules/projects-layout.js', 'assets/js/modules/text-reflow.js', 'assets/js/modules/reviews-slider.js',
     'assets/js/modules/header.js', 'assets/js/modules/page-boot.js', 'assets/js/modules/forms/quote-form.js',
     'assets/js/modules/forms/newsletter-form.js', 'assets/js/modules/assistant/assistant-session.js',
-    'assets/js/modules/assistant/assistant-ui.js', 'assets/js/modules/assistant/assistant.js',
+    'assets/js/modules/assistant/assistant-ui.js', 'assets/js/modules/assistant/assistant.js', 'assets/js/modules/assistant/assistant-data.js',
     'assets/js/modules/assistant/assistant-handoff.js', 'assets/js/tools/qr-studio.js'
 ]);
 async function output(file, content) {
@@ -95,7 +95,7 @@ async function buildPages() {
                         for (const anchor of d.querySelectorAll('.btn-morph')) {
                             const name = anchor.closest('article').querySelector('h3').textContent;
                             anchor.setAttribute('aria-label', 'Consultar ' + name + ' por WhatsApp');
-                            anchor.href = 'https://wa.me/50670827504?text=' + encodeURIComponent('¡Hola Bryan! Me interesa ' + name + ' de Blackhole Systems. Quiero conversar sobre el alcance, plazo y próximos pasos.\n\nhttps://blackholesys.com/es/#capabilities');
+                            anchor.href = 'https://wa.me/50670827504?text=' + encodeURIComponent('¡Hola Blackhole Systems! Me interesa ' + name + ' de Blackhole Systems. Quiero conversar sobre el alcance, plazo y próximos pasos.\n\nhttps://blackholesys.com/es/#capabilities');
                         }
                         const localHref = value => {
                             if (!value || value.startsWith('#') || /^(https?:|mailto:|tel:|data:|blob:)/.test(value)) return value;

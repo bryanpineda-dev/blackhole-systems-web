@@ -82,7 +82,7 @@
         limits: { message: 2000, context: 6000, turns: 40 },
         defaultQuickActions,
         fallbackQuickActions: ['custom', 'website', 'booking', 'ecommerce', 'contact', 'restart'],
-        defaultWhatsAppText: 'Hi Bryan, I would like to discuss a project with Blackhole Systems.',
+        defaultWhatsAppText: 'Hi Blackhole Systems, I would like to discuss a project with Blackhole Systems.',
         serviceCatalog
     };
 })(window.BlackholeSystems = window.BlackholeSystems || {});

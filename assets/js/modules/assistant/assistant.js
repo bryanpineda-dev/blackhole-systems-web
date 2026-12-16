@@ -16,7 +16,7 @@
         message.className = 'assistant-message bot';
         const bubble = document.createElement('div');
         bubble.className = 'assistant-bubble';
-        bubble.textContent = t('assistant.unavailable', 'The assistant is unavailable right now. You can still contact Bryan directly. ');
+        bubble.textContent = t('assistant.unavailable', 'The assistant is unavailable right now. You can still contact Blackhole Systems directly. ');
         const link = document.createElement('a');
         link.href = widget.querySelector('.assistant-whatsapp').href;
         link.target = '_blank';

@@ -473,8 +473,12 @@ for (const viewport of [
             assert.deepEqual(composition, { headerClear: true, introBefore: true, metadataBelow: true,
                 horizontalOverflow: false, nestedScroll: 'visible', panelInViewport: true, compact: true,
                 titleSize: 26, metaColumns: viewport.width <= 480 ? 1 : 2, detailColumns: viewport.width <= 640 ? 1 : 2 });
-            assert.equal(await modal.locator('.project-modal-meta dt').count(), 4);
-            assert.equal(await modal.locator('.project-modal-meta dd').count(), 4);
+            assert.deepEqual((await modal.locator('.project-modal-meta dt').allTextContents()).map(text => text.trim()), ['Industry', 'Type', 'Association']);
+            assert.equal(await modal.locator('.project-modal-meta dd').count(), 3);
+            assert.equal(await modal.locator('.project-modal-meta').evaluate(element => {
+                const parent = element.getBoundingClientRect(), last = element.lastElementChild.getBoundingClientRect();
+                return Math.abs(parent.width - last.width) <= 1;
+            }), true, 'association fills the final row without an empty metadata cell');
             assert.equal(await modal.locator('.project-modal-section h4').count(), 3);
             const close = modal.locator('.project-modal-close');
             const closeBefore = await close.boundingBox();
@@ -624,7 +628,7 @@ test('budget choices keep their meaning in the existing lead payload', async () 
             assert.equal(await page.locator('[data-form-status]').textContent(), 'Sending your project details...');
             await page.evaluate(() => window.resolveRequest());
             assert.match(await page.locator('#formSubmitBtn').textContent(), /REQUEST RECEIVED/);
-            assert.equal(await page.locator('[data-form-status]').textContent(), 'Test accepted');
+            assert.equal(await page.locator('[data-form-status]').textContent(), 'Your request was received. Blackhole Systems will contact you to review the project.');
             await page.clock.runFor(4200);
         }
     });
@@ -636,7 +640,7 @@ test('quote fallback receipt copy confirms an inquiry rather than an automatic q
         await submit();
         await page.waitForFunction(() => document.querySelector('[data-form-status]').dataset.status === 'success');
         assert.equal(await page.locator('[data-form-status]').textContent(),
-            'Your request was received. I will review your project details and get in touch.');
+            'Your request was received. Blackhole Systems will contact you to review the project.');
     });
 });
 
