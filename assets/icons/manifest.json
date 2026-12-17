@@ -3,13 +3,6 @@
   "fontAwesomeVersion": "6.7.2",
   "icons": [
     {
-      "id": "fa-angle-right",
-      "family": "solid",
-      "source": "sources/fa-angle-right.svg",
-      "url": "https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/svgs/solid/angle-right.svg",
-      "sha256": "58045a793e073044af8362b2320dfa4629748a10eef5a65c3c04b711be00b223"
-    },
-    {
       "id": "fa-bezier-curve",
       "family": "solid",
       "source": "sources/fa-bezier-curve.svg",

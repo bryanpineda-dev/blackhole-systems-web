@@ -72,7 +72,7 @@ async function measure(page) {
         const base = projects.querySelector('.command-base');
         const controls = [...base.querySelectorAll('.cmd-btn')];
         const clipped = [];
-        const selectors = '.card-desc, .card-bullets li, .capability-card h3, .d-title, .d-sector, .d-desc, .cmd-text';
+        const selectors = '.card-desc, .capability-card h3, .d-title, .d-sector, .d-desc, .cmd-text';
         for (const node of document.querySelectorAll('#capabilities ' + selectors.split(', ').join(', #capabilities ') + ', #deployments ' + selectors.split(', ').join(', #deployments '))) {
             const owner = node.closest('.capability-card, .dossier-card, .cmd-btn');
             if (!owner || !node.getClientRects().length) continue;
@@ -103,11 +103,11 @@ async function measure(page) {
                 headerGap: rect(serviceGrid).top - rect(serviceHeader).bottom,
                 cardGap: getComputedStyle(serviceGrid).rowGap,
                 cards: serviceCards.map(card => {
-                    const last = card.querySelector('.card-bullets li:last-child'), button = card.querySelector('.btn-morph');
+                    const button = card.querySelector('.btn-morph');
                     return { title: card.querySelector('h3').textContent, rect: relative(card, services), padding: getComputedStyle(card).padding,
-                        lastBulletToButton: rect(button).top - rect(last).bottom,
-                        descriptionToBullets: rect(card.querySelector('.card-bullets')).top - rect(card.querySelector('.card-desc')).bottom,
-                        button: { html: button.outerHTML, style: style(button), width: rect(button).width } };
+                        descriptionToButton: rect(button).top - rect(card.querySelector('.card-desc')).bottom,
+                        bulletLists: card.querySelectorAll('.card-bullets').length,
+                        button: { html: button.outerHTML, style: style(button), width: rect(button).width, height: rect(button).height } };
                 }) },
             projects: { height: rect(projects).height, columns: getComputedStyle(grid).gridTemplateColumns,
                 firstCardOffset: rect(cards[0]).top - rect(projects).top,

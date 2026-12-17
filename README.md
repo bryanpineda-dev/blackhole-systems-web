@@ -12,7 +12,7 @@ The site brings the studio's work, services and contact experience together in a
 
 - **Project archive:** 24 projects with technical details, filters and reviewed previews. External actions distinguish project websites from public source code.
 - **English and Spanish:** separate static URLs, matching EN/ES controls and localized project details, inquiry states, assistant UI and QR controls. Language changes do not submit or persist visitor content.
-- **Services and workflow:** custom interfaces, business software, integrations and automation, presented through the studio's visual identity.
+- **Services and workflow:** nine compact service cards with a short description, retained glass/tilt effects and contextual WhatsApp inquiry actions. Labels remain visible on phones; desktop keeps the existing expanding control. Individual service pages are not included in this release.
 - **Compact portfolio flow:** the project introduction precedes the original filters up to 1024px, with a visible/total count and all 24 cards shown initially. Services and projects use two columns when the content width permits, retaining one column on phones.
 - **Guided project assistant:** a local, rule-based advisor with English/Spanish follow-ups and conversation context. It does not use an external generative AI API.
 - **Mobile contact access:** the assistant launcher sits beside navigation up to 1024px, with WhatsApp inside its panel. Desktop keeps both floating controls. Opening WhatsApp on mobile takes two taps.
@@ -102,13 +102,21 @@ See [Localization](docs/LOCALIZATION.md) for route ownership, metadata, draft ha
 
 ## Current Version
 
-Website version: **1.1.1**
+Website version: **1.1.2**
 
-Deployment tag: `v1.1.1`
+Deployment tag: `v1.1.2`
 
-Status: release prepared for manual versioning and packaging, not deployed. Last deployed website release: `v1.1.0`.
+Status: approved compact service cards integrated locally, not committed or deployed. Last confirmed deployed website release: `v1.1.1`.
 
 Release changes:
+
+- Integrate only the approved compact service catalogue in English and Spanish: nine services, one concise description each, no repeated bullet lists or redundant capability chips.
+- Retain the original glass surfaces, service icons, tilt, comet field and expanding action control. Show the existing inquiry label on phones and allow visible enlarged labels to grow without turning collapsed controls into empty tall boxes.
+- Keep contextual WhatsApp drafts and the existing phone number. Do not link to unapproved or nonexistent service detail pages. Present the web-development card and its inquiry name consistently in both languages.
+- Preserve the hero, other sections, all 24 projects, project actions, QR workflow and form submission behavior. Add only the exact EN/ES web-development aliases to the assistant's existing website category and remove the now-unused bullet icon. No other runtime, dashboard, API, SMTP or hosting changes are included.
+- Regenerate the four EN/ES entries, refresh the landing stylesheet cache chain and update only landing sitemap dates for the actual content revision. Add compact-card bilingual, responsive and action checks.
+
+### Previous Release: v1.1.1
 
 - Integrate the approved company voice in English and Spanish: About, workflow, project introduction, contact, footer, metadata, WhatsApp drafts, assistant responses and inquiry feedback. Do not add a biography or an unconfirmed team.
 - Use the approved About heading: "Websites and custom software, / from design to implementation." and "Sitios web y software a medida, / del diseño a la implementación." Preserve the existing type size and allow natural wrapping on narrower screens.

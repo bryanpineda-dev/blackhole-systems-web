@@ -25,11 +25,13 @@ async function filter(page, value, method = 'click') {
 function assertLayout(state, width) {
     assert.equal(state.overflow, false); assert.deepEqual(state.clipped, []); assert.deepEqual(state.overlaps, []);
     assert.equal(state.services.cards.length, 9); assert.equal(state.projects.cards.length, 24);
+    assert.ok(Math.abs(state.services.headerGap - 32) < 1);
+    assert.ok(state.services.cards.every(card => card.bulletLists === 0));
     assert.equal(state.projects.sameControls, true);
     if (width <= 1024) {
         assert.ok(Math.abs(state.services.headerGap - 32) < 1);
         assert.equal(state.services.cardGap, '24px');
-        assert.ok(state.services.cards.every(card => card.padding === '24px' && Math.abs(card.lastBulletToButton - 41) < 1));
+        assert.ok(state.services.cards.every(card => card.padding === (width <= 767 ? '24px' : '30px') && Math.abs(card.descriptionToButton - (width <= 767 ? 39 : 41)) < 1));
         assert.ok(Math.abs(state.projects.headerToControls - 24) < 1);
         assert.ok(Math.abs(state.projects.controlsToGrid - 24) < 1);
         assert.ok(state.projects.filters.every(button => !button.clipped && button.height >= 56));
@@ -38,7 +40,7 @@ function assertLayout(state, width) {
         assert.equal(state.projects.columns.split(' ').length, width >= 768 ? 2 : 1);
     } else {
         assert.equal(state.projects.order, false); assert.equal(state.projects.counter, '24 Projects');
-        assert.ok(state.services.cards.every(card => card.padding === '40px'));
+        assert.ok(state.services.cards.every(card => card.padding === '30px' && card.descriptionToButton >= 40));
         assert.equal(state.services.columns.split(' ').length, 3);
         assert.equal(state.projects.columns.split(' ').length, 2);
     }

@@ -50,7 +50,6 @@
     padding-inline-end: calc(0.68rem * 0.09);
 }
 
-.bh-icon.fa-angle-right { --bh-icon-width: 0.625em; }
 .bh-icon.fa-bezier-curve { --bh-icon-width: 1.25em; }
 .bh-icon.fa-bolt { --bh-icon-width: 0.875em; }
 .bh-icon.fa-cart-shopping { --bh-icon-width: 1.125em; }

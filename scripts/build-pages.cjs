@@ -8,8 +8,8 @@ const read = file => fs.readFile(path.join(root, file), 'utf8');
 const check = process.argv.includes('--check');
 const changed = [];
 const entries = [
-    { source: 'index.html', en: '/', es: '/es/', type: 'landing' },
-    { source: 'tools/blackhole-qr/index.html', en: '/tools/blackhole-qr/', es: '/es/herramientas/generador-qr/', type: 'qr' }
+    { source: 'index.html', en: '/', es: '/es/', type: 'landing', lastmod: '2026-12-17' },
+    { source: 'tools/blackhole-qr/index.html', en: '/tools/blackhole-qr/', es: '/es/herramientas/generador-qr/', type: 'qr', lastmod: '2026-12-16' }
 ];
 const updatedScripts = new Set([
     'assets/js/app.js', 'assets/js/modules/i18n.js', 'assets/js/locales/es.js', 'assets/js/locales/projects-es.js',
@@ -182,8 +182,8 @@ async function buildPages() {
     manifest.lang = 'es'; manifest.start_url = '/es/'; manifest.description = 'Desarrollo web, software a medida, tiendas en línea e integraciones desde Costa Rica.';
     manifest.icons.forEach(icon => { icon.src = '/' + icon.src.replace(/^\/+/, ''); });
     await output('es/site.webmanifest', JSON.stringify(manifest, null, 4) + '\n');
-    const urls = entries.flatMap(entry => [entry.en, entry.es]);
-    await output('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls.map(url => '    <url>\n        <loc>https://blackholesys.com' + url + '</loc>\n        <lastmod>2026-12-16</lastmod>\n    </url>').join('\n') + '\n</urlset>\n');
+    const urls = entries.flatMap(entry => [entry.en, entry.es].map(url => ({ url, lastmod: entry.lastmod })));
+    await output('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls.map(({ url, lastmod }) => '    <url>\n        <loc>https://blackholesys.com' + url + '</loc>\n        <lastmod>' + lastmod + '</lastmod>\n    </url>').join('\n') + '\n</urlset>\n');
     if (check && changed.length) throw new Error('Generated pages are stale: ' + changed.join(', '));
     console.log(check ? 'Localized pages and project catalog are current.' : 'Built EN/ES landing and QR pages: ' + changed.length + ' file(s) updated.');
 }

@@ -7,7 +7,7 @@ The approved landing and QR composition is shared by four static pages:
 | Landing | `/` | `/es/` |
 | QR Studio | `/tools/blackhole-qr/` | `/es/herramientas/generador-qr/` |
 
-Version 1.1.0 is deployed. The approved 1.1.1 correction is a local integration until a reviewed release is published. It does not open the dashboard or change its data, SMTP, access rules or API configuration.
+Version 1.1.1 is deployed. The approved compact-card revision 1.1.2 is a local integration until a reviewed release is published. It preserves contextual service inquiries and does not introduce individual service routes, open the dashboard or change its data, SMTP, access rules or API configuration.
 
 ## Content Ownership
 

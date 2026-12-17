@@ -12,6 +12,10 @@
     border: 1px solid var(--white-alpha-03);
 }
 
+#capabilities .section-header {
+    margin-bottom: 32px;
+}
+
 .comet-field {
     position: absolute;
     top: 0;
@@ -62,7 +66,7 @@
     display: grid; 
     grid-template-columns: repeat(3, 1fr); 
     gap: var(--space-lg); 
-    margin-top: var(--space-xl);
+    margin-top: 0;
 }
 
 .capability-card {
@@ -70,8 +74,8 @@
     flex-direction: column;
     align-items: flex-start;
     text-align: left;
-    padding: var(--space-xl);
-    min-height: 400px;
+    padding: 30px;
+    min-height: 260px;
     transition: background 0.4s, border-color 0.4s, box-shadow 0.4s;
 }
 
@@ -88,9 +92,9 @@
 /* Large decorative watermark behind the card content. */
 .card-watermark {
     position: absolute;
-    bottom: -10px;
-    right: -10px;
-    font-size: 10rem;
+    bottom: 8px;
+    right: 8px;
+    font-size: 7.5rem;
     color: var(--white-alpha-03); /* Keeps the watermark extremely subtle. */
     pointer-events: none; /* Keeps clicks focused on the card content. */
     z-index: 0;
@@ -98,64 +102,41 @@
 }
 
 .card-header-alt {
-    display: flex;
-    align-items: center;
-    gap: var(--space-md);
-    margin-bottom: var(--space-md);
+    display: block;
+    margin-bottom: 16px;
     position: relative;
     z-index: 1;
 }
 
 .glowing-icon-lg {
-    font-size: 2.2rem;
+    display: inline-flex;
+    font-size: 1.65rem;
+    margin-bottom: 24px;
     color: var(--primary-blue);
     filter: drop-shadow(0 0 10px var(--blue-alpha-50));
 }
 
 .capability-card h3 {
-    font-size: 1.5rem;
-    margin-bottom: 0; /* Aligns the title with the icon. */
+    font-size: 1.375rem;
+    line-height: 1.25;
+    letter-spacing: 0;
+    margin-bottom: 0;
 }
 
 .card-desc {
-    font-size: 1rem;
-    color: var(--text-muted);
-    margin-bottom: var(--space-lg);
-    line-height: 1.5;
+    font-size: 0.9375rem;
+    color: #b3bdce;
+    margin-bottom: 22px;
+    line-height: 1.55;
     position: relative;
     z-index: 1;
-}
-
-/* Benefit bullet list. */
-.card-bullets {
-    list-style: none;
-    padding: 0;
-    margin-top: auto; /* Pushes the bullets toward the bottom of the card. */
-    margin-bottom: var(--space-xs);
-    position: relative;
-    z-index: 1;
-}
-
-.card-bullets li {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 0.85rem;
-    color: var(--primary-white);
-    margin-bottom: 12px;
-    font-weight: 400;
-}
-
-.card-bullets li i {
-    color: var(--primary-blue);
-    font-size: 0.7rem;
 }
 
 /* Card action area. */
 .card-action-area {
     margin-top: auto; /* Pushes the full action block to the bottom. */
     width: 100%;
-    padding-top: var(--space-md);
+    padding-top: 0;
 }
 
 /* 1. HUD divider line. */
@@ -163,7 +144,7 @@
     height: 1px;
     width: 100%;
     background: linear-gradient(to right, transparent, var(--glass-border-light), transparent);
-    margin-bottom: var(--space-lg);
+    margin-bottom: 18px;
 }
 
 /* 2. Button container. */
@@ -260,19 +241,10 @@
 
 /* Tactical responsiveness. */
 @media (max-width: 1024px) {
-    #capabilities .section-header {
-        margin-bottom: 32px;
-    }
-
     #capabilities .capabilities-grid {
         grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
         gap: 24px;
         margin-top: 0;
-    }
-
-    #capabilities .capability-card {
-        min-height: 0;
-        padding: 24px;
     }
 
     #capabilities .card-header-alt {
@@ -284,21 +256,50 @@
         overflow-wrap: anywhere;
     }
 
-    #capabilities .card-bullets {
-        margin-bottom: 0;
-    }
-
-    #capabilities .card-bullets li:last-child {
-        margin-bottom: 0;
-    }
-
     #capabilities .card-action-area {
         margin-top: 0;
-        padding-top: var(--space-md);
+    }
+}
+
+@media (max-width: 767px) {
+    #capabilities .capability-card {
+        min-height: 0;
+        padding: 24px;
     }
 
-    #capabilities .action-divider {
-        margin-bottom: var(--space-md);
+    #capabilities .card-header-alt {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+    }
+
+    #capabilities .glowing-icon-lg {
+        margin-bottom: 0;
+        flex-shrink: 0;
+    }
+
+    #capabilities .card-desc {
+        margin-bottom: 20px;
+    }
+
+    #capabilities .btn-morph {
+        width: var(--btn-morph-expanded-width);
+        max-width: 100%;
+    }
+
+    #capabilities .btn-text {
+        opacity: 1;
+        transform: none;
+    }
+
+    #capabilities .btn-icon-box {
+        color: var(--primary-blue);
+    }
+
+    html[data-text-reflow-enlarged] #capabilities .btn-morph {
+        width: max(var(--btn-morph-expanded-width), 11.25rem);
+        height: auto;
+        min-height: var(--btn-morph-size);
     }
 }
 html[data-text-reflow-enlarged] #capabilities .card-header-alt {
@@ -325,20 +326,4 @@ html[data-text-reflow-enlarged] #capabilities .btn-morph:focus-visible {
     max-width: 100%;
     height: auto;
     min-height: var(--btn-morph-size);
-}
-
-.capability-card .card-bullets li::before,
-.capability-card .card-bullets li > i {
-    color: var(--primary-blue, #0062ff);
-    filter: drop-shadow(0 0 4px rgba(var(--primary-blue-rgb), 0.28));
-    transition:
-        color var(--motion-transition-fast),
-        filter var(--motion-transition-fast);
-}
-
-.capability-card:hover .card-bullets li::before,
-.capability-card:hover .card-bullets li > i {
-    filter:
-        drop-shadow(0 0 5px rgba(var(--primary-blue-rgb), 0.42))
-        drop-shadow(0 0 10px rgba(var(--primary-blue-rgb), 0.22));
 }

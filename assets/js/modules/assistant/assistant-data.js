@@ -12,7 +12,7 @@
     service('website', 'Website / landing', 'Website',
         'Responsive websites with clear content, lead capture, SEO foundations and performance work.',
         { label: 'Sitio web / landing', chip: 'Sitio web', summary: 'Sitios web adaptables a distintos dispositivos, con contenido claro, formularios de contacto, bases de SEO y buen rendimiento.', question: '\u00bfQu\u00e9 necesitas que incluya tu sitio web?' },
-        ['website', 'web page', 'landing', 'site', 'redesign', 'seo', 'performance', 'pagina web', 'sitio web', 'rediseno', 'redisenar', 'pagina informativa'], 'What does your website need to include?');
+        ['website', 'web development', 'desarrollo web', 'web page', 'landing', 'site', 'redesign', 'seo', 'performance', 'pagina web', 'sitio web', 'rediseno', 'redisenar', 'pagina informativa'], 'What does your website need to include?');
     service('booking', 'Booking / reservation system', 'Booking',
         'Reservation systems can combine availability, appointment rules, confirmations and administration. Payments are scoped when needed.',
         { label: 'Sistema de reservas', chip: 'Reservas', summary: 'Los sistemas de reservas pueden gestionar disponibilidad, reglas de citas, confirmaciones y administraci\u00f3n. La integraci\u00f3n de pagos se define seg\u00fan lo que necesite el proyecto.', question: '\u00bfQu\u00e9 tipo de reservas necesitas gestionar?' },

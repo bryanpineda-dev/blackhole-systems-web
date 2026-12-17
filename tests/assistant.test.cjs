@@ -53,6 +53,9 @@ test('assistant covers all nine current service headings without duplicate keywo
     const headings = [...read('index.html').matchAll(/<h3>(.*?)<\/h3>/g)].map(match => match[1].replace(/&amp;/g, '&'));
     assert.equal(headings.length, 9);
     for (const heading of headings) assert.ok(router.analyze(heading).serviceId, heading);
+    assert.equal(router.analyze('Web Development').serviceId, 'website');
+    assert.equal(router.analyze('Desarrollo web').serviceId, 'website');
+    assert.equal(router.analyze('Front-End Engineering').serviceId, 'frontend');
     const before = router.detectService('website').id;
     data.serviceCatalog.website.keywords.push('website', 'WEBSITE');
     assert.equal(router.detectService('website').id, before);
